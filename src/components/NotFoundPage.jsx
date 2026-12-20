@@ -79,19 +79,14 @@ export default function NotFoundPage() {
 
       <main id="main" className={`${PAGE} flex-1`}>
         <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] border-b-2 border-ink">
-          <div className="pt-8 pb-10 lg:pt-10 lg:pr-12 lg:border-r lg:border-rule">
+          <div className="pt-8 pb-10 lg:pt-10 lg:pr-12">
             <p className="label">Correction</p>
             <h1 className="mt-4 font-bold text-[clamp(2.6rem,5.4vw,4.75rem)] leading-[0.98] tracking-[-0.035em] text-ink">
               <MaskLines
                 delay={0.55}
                 lines={[
                   'This page',
-                  <>
-                    <span className="swipe swipe-in" style={{ animationDelay: '1150ms' }}>
-                      doesn’t exist
-                    </span>
-                    .
-                  </>,
+                  'doesn’t exist.',
                 ]}
               />
             </h1>
