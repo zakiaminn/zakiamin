@@ -38,15 +38,10 @@ export default function HalftonePortrait({
   crop = [0, 0, 1, 1],
   className = '',
   label = 'Portrait',
-  onDotCount,
 }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
-  const onDotCountRef = useRef(onDotCount);
   const cropKey = crop.join(',');
-  useEffect(() => {
-    onDotCountRef.current = onDotCount;
-  }, [onDotCount]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -81,7 +76,6 @@ export default function HalftonePortrait({
       if (!sample) return;
       const { lum, alpha, min, range } = sample;
       const next = new Float32Array(COLS * ROWS);
-      let count = 0;
       let top = ROWS, bottom = 0;
       for (let i = 0; i < COLS * ROWS; i++) {
         let norm = Math.max((lum[i] - min) / range, 0);
@@ -89,7 +83,6 @@ export default function HalftonePortrait({
         norm = CAP * Math.pow(norm, 0.85);
         next[i] = alpha[i] > 0.05 ? (FLOOR + (1 - FLOOR) * norm) * alpha[i] : 0;
         if (next[i] >= MIN_WEIGHT) {
-          count++;
           const row = Math.floor(i / COLS);
           if (row < top) top = row;
           if (row > bottom) bottom = row;
@@ -98,7 +91,6 @@ export default function HalftonePortrait({
       tone = next;
       firstRow = top;
       rowSpan = Math.max(bottom - top, 1);
-      onDotCountRef.current?.(count);
     };
 
     const img = new Image();

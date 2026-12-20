@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import HalftonePortrait from './HalftonePortrait';
 import { MaskLines, Reveal } from '@/components/ui/motion';
 import { PAGE } from '@/components/Nav';
@@ -7,26 +7,25 @@ import zakiPhoto from '../assets/zaki-photo.png';
 
 /** The lead story: the headline, and the halftone portrait as the front-page photo. */
 export default function Hero() {
-  const [dots, setDots] = useState(null);
-
   return (
     <section aria-labelledby="hero-heading" className={PAGE}>
       <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] border-b-2 border-ink">
-        <div className="flex flex-col pt-8 pb-10 lg:pt-10 lg:pr-12 lg:border-r lg:border-rule">
+        <div className="flex flex-col pt-8 pb-10 lg:pt-10 lg:pr-12">
           <h1 id="hero-heading" className="font-bold text-[clamp(2.6rem,5.4vw,4.75rem)] leading-[0.98] tracking-[-0.035em] text-ink">
             <MaskLines
               delay={0.55}
               lines={[
-                <>I make data <span className="swipe swipe-in" style={{ animationDelay: '1150ms' }}>legible</span></>,
-                'and software real.',
+                'I turned GitHub into',
+                'a stock market.',
               ]}
             />
           </h1>
 
           <Reveal inView={false} delay={0.85} className="mt-7 max-w-[34rem]">
             <p className="text-lg md:text-xl leading-relaxed text-ink-2 pretty">
-              I’m Zaki Amin Ahmad, a Data Analytics student and full-stack engineer. I build data
-              pipelines and the products around them, from the schema to the shipped interface.
+              I’m Zaki Amin Ahmad, a full-stack developer studying Computer Science, with a focus on
+              data analytics. I build the whole system: the pipeline, the database, the API and the
+              interface.
             </p>
           </Reveal>
 
@@ -60,16 +59,8 @@ export default function Hero() {
           <HalftonePortrait
             src={zakiPhoto}
             crop={[1 / 6, 0.2, 0.5, 0.5]}
-            onDotCount={setDots}
             label="Halftone portrait of Zaki Amin Ahmad, printed as a grid of dots"
           />
-          <figcaption
-            className="mt-3 text-sm text-ink-3 min-h-[1.25rem] transition-opacity duration-300"
-            style={{ opacity: dots ? 1 : 0 }}
-            aria-hidden={dots ? undefined : true}
-          >
-            Printed in <span className="num text-ink-2">{dots ? dots.toLocaleString('en-US') : '0'}</span> dots of ink.
-          </figcaption>
         </figure>
       </div>
     </section>
