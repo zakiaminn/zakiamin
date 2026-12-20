@@ -2,7 +2,7 @@
 
 export const profile = {
   name: 'Zaki Amin Ahmad',
-  role: 'Data & Full-Stack Engineer',
+  role: 'Full-Stack Developer & Data Analyst',
   location: 'Toronto, Canada',
   seeking: 'Summer 2027 co\u2011op',
   email: 'zakiiaminn@gmail.com',
