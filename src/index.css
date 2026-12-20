@@ -174,17 +174,6 @@ body {
 .btn-icon { width: 2.75rem; padding: 0; }
 .btn-sm.btn-icon { width: 2.25rem; }
 
-.swipe {
-  background-image: linear-gradient(var(--brand), var(--brand));
-  background-repeat: no-repeat;
-  background-position: 0 92%;
-  background-size: 100% 0.24em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-@keyframes swipe-in { from { background-size: 0% 0.24em; } }
-.swipe-in { animation: swipe-in 640ms var(--ease) 360ms both; }
-
 /* The masthead and the closing address: Bricolage at its narrowest and heaviest. */
 .nameplate {
   font-weight: 800;
@@ -306,7 +295,6 @@ a:focus-visible .email-swipe { background-size: 100% 0.085em; }
   .rule-in-x,
   .rule-in-y,
   .reveal-in { animation-name: fade; }
-  .swipe-in { animation: none; }
   .email-swipe { transition: none; }
   .btn:active:not(:disabled) { transform: none; }
   .seg-active { transition: none; }
