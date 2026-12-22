@@ -116,7 +116,7 @@ const batinProject = {
   demoVideo: '/Batin-demo.mp4',
   poster: '/posters/batin.jpg',
   demoSize: [1600, 900],
-  demoDuration: 41.3,
+  demoDuration: 40.5,
   demoCaption: 'Recorded on the real engine, with the board as of the Sep 25, 2026 close. No sample data.',
   pullQuote: 'Twelve analyses said no. The thirteenth cleared its bar by 5 basis points, so I call it about even odds and locked a second test for 2028.',
 };
