@@ -157,12 +157,7 @@ function Breakable({ children, onBrokenChange }) {
 
   return (
     <div ref={hostRef} className="relative">
-      {/* With reduced motion the package only hides the column, so fade it here. */}
-      <div
-        ref={contentRef}
-        inert={phase === 'gone'}
-        className={`motion-reduce:transition-opacity motion-reduce:duration-200 ${restored ? 'rise' : ''}`}
-      >
+      <div ref={contentRef} inert={phase === 'gone'} className={restored ? 'rise' : undefined}>
         {children({ breakIt, busy: phase !== 'idle' })}
       </div>
 
