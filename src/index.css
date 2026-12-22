@@ -274,10 +274,6 @@ a:focus-visible .email-swipe { background-size: 100% 0.085em; }
 }
 .seg-active[data-instant] { transition: none; }
 
-/* DOMolition rubble: fades out instead of vanishing mid-air. */
-.debris-host canvas { transition: opacity var(--dur) var(--ease); }
-.debris-host[data-debris='hidden'] canvas { opacity: 0; }
-
 .skip-link {
   position: fixed;
   top: 0.75rem;
