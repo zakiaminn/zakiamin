@@ -219,14 +219,14 @@ export const projects = [
     title: 'DOMolition',
     tagline: 'A UI you’re allowed to break',
     summary:
-      'A published npm package that turns any React component into a rigid-body physics simulation, with three ways to break it. This column is wrapped in it.',
+      'A published npm package that breaks any piece of UI, seven different ways, from React or plain JavaScript. Break this column to see one.',
     description:
-      "A published npm package that turns any React component into a rigid-body physics simulation. It captures the live element to a bitmap with html-to-image (computed styles and all), cuts it into pieces, and hands each piece to matter-js as a body with real mass, friction, and restitution. Three engines decide how it breaks: glass cracks first and holds for 250ms before shattering along a Voronoi tessellation, grid blows apart into clean rectangles, and implode pulls every piece toward the center before it drops. A canvas loop paints the pieces and tears itself down once everything comes to rest, and reduced motion skips the physics entirely. Because sometimes centering a div deserves consequences.",
+      "A published npm package that breaks any piece of UI, as a React component or as one plain JavaScript function that needs no framework. It captures the live element to a bitmap with html-to-image (computed styles and all) and hands it to one of seven engines. Five are physical: they cut the picture into pieces and give each one to matter-js as a body with real mass, friction and restitution. Glass cracks first and holds for 250ms before shattering along a Voronoi tessellation, grid blows apart into clean rectangles, implode drags every piece into the center and crushes it, collapse gives way from the bottom up, and slice makes one diagonal cut. The other two, melt and disintegrate, are drawn straight to the canvas with no physics. The render loop stops itself once everything settles, and reduced motion skips the animation. Because sometimes centering a div deserves consequences.",
     highlights: [
       {
         skill: 'Open source',
-        title: 'Published on npm, with a typed React API',
-        proof: 'One wrapper component, three engines, an imperative ref to trigger and reset, and reduced-motion support built in.',
+        title: 'Published on npm, for React and plain JavaScript',
+        proof: 'A typed wrapper component for React, one framework-free function for everything else, seven engines, and reduced-motion support built in.',
       },
       {
         skill: 'Computational geometry',
@@ -236,7 +236,7 @@ export const projects = [
       {
         skill: 'Rendering',
         title: 'Physics painted from a live DOM capture',
-        proof: 'The component is rasterized with its computed styles, then every matter-js body is drawn through a canvas clipping mask until the simulation sleeps.',
+        proof: 'The element is rasterized with its computed styles, then every matter-js body is drawn through a canvas clipping mask until the simulation settles.',
       },
     ],
     tech: ['React', 'TypeScript', 'matter-js', 'd3-delaunay', 'html-to-image', 'Canvas', 'npm'],
@@ -245,7 +245,7 @@ export const projects = [
     npm: 'https://www.npmjs.com/package/domolition',
     demoVideo: '/DOMolition-demo.mp4',
     demoLoop: true,
-    demoCaption: 'Glass, grid, then implode, recorded in the package’s demo app.',
+    demoCaption: 'Glass, grid, then implode: three of the seven engines, recorded in the package’s demo app.',
     poster: '/posters/domolition.jpg',
     demoSize: [1280, 686],
   },
@@ -285,24 +285,24 @@ export const projects = [
     title: 'FrankenSorter',
     tagline: 'A local AI that cleans up after you',
     summary:
-      'A desktop app that files your documents with an on-device LLM. A regex router handles the obvious cases, so the model only runs on the ambiguous ones.',
+      'A desktop app that files your documents with an on-device LLM. The model reads every file, and a regex overrules it when the filename already gives the answer.',
     description:
-      "A privacy-first desktop app that reads your files and sorts them for you, running entirely on-device with no cloud and no API key. The core is a two-tier router: deterministic Regex catches known patterns like course codes and routes them instantly, so a local Qwen2.5 7B model is only ever called for the genuinely ambiguous files, which keeps it fast and free. A multi-format ETL layer pulls text from PDF, Word, PowerPoint, and Excel with defensive parsing for malformed documents, and the model runs under a JSON schema with its category constrained to an enum at temperature zero, so routing is deterministic and it physically cannot invent a folder that doesn't exist. Inference and heavy I/O run off the main thread, so the interface stays responsive while it works.",
+      "A privacy-first desktop app that reads your files and sorts them for you, running entirely on-device with no cloud and no API key. A local Qwen2.5 7B model reads every file: its name, plus a sample of the text from PDF, Word and PowerPoint documents, or the sheet names from an Excel workbook. It answers under a JSON schema at temperature zero, with the category constrained to an enum, so it can only pick from five top-level folders. Then a regex layer gets the last word: a course code or a word like \"syllabus\" in the filename makes it a school file, whatever the model said. A file that can't be parsed is sorted by its name alone, and one the model can't answer for goes to Unsorted. Parsing and inference run off the main thread, so the interface stays responsive while it works.",
     highlights: [
       {
         skill: 'Applied LLMs',
-        title: 'A model that can’t invent a folder',
-        proof: 'It answers under a JSON schema with the category constrained to an enum at temperature zero, so routing is deterministic.',
+        title: 'A model held to five categories',
+        proof: 'It answers under a JSON schema at temperature zero, with the category constrained to an enum. If it gives no usable answer, the file goes to Unsorted under its own name.',
       },
       {
         skill: 'Systems design',
-        title: 'The model only runs when a regex can’t decide',
-        proof: 'A deterministic tier routes known patterns like course codes instantly, keeping the local Qwen2.5 7B model for the genuinely ambiguous files.',
+        title: 'A regex that overrules the model',
+        proof: 'The model reads every file, but a course code in the filename files it under that course, whatever the model said. Scanner names like scan0042 look like course codes, so they’re blocklisted.',
       },
       {
         skill: 'Data engineering',
-        title: 'Text out of PDF, Word, PowerPoint and Excel',
-        proof: 'A multi-format ETL layer with defensive parsing for malformed documents, running off the main thread so the interface stays responsive.',
+        title: 'Text out of PDF, Word and PowerPoint',
+        proof: 'It samples the opening text of each document, or the sheet names of an Excel workbook. A malformed file is logged and sorted by its name instead of stopping the run.',
       },
     ],
     tech: ['Python', 'Ollama / Qwen2.5 7B', 'CustomTkinter', 'Regex + ETL', 'JSON Schema'],
