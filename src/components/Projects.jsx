@@ -386,6 +386,7 @@ function Briefs() {
         {builds.map((b, i) => (
           <article
             key={b.slug}
+            id={b.slug}
             className={`relative py-8 md:px-5 ${i > 0 ? 'border-t md:border-t-0 border-rule' : ''}`}
             onPointerEnter={() => setActive(b.slug)}
             onPointerLeave={() => setActive(null)}
