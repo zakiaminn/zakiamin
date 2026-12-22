@@ -93,120 +93,82 @@ function DemoVideo({ project, frame = (video) => video }) {
   );
 }
 
+// The package paints on a canvas fixed to the viewport. Moving it onto the page
+// keeps the dust with its column when the reader scrolls mid-effect.
+function pinEffectToPage() {
+  const observer = new MutationObserver(() => {
+    const canvas = document.querySelector('canvas[data-domolition]');
+    if (!canvas) return;
+    observer.disconnect();
+    canvas.style.position = 'absolute';
+    canvas.style.top = `${window.scrollY}px`;
+  });
+  observer.observe(document.body, { childList: true });
+  return () => observer.disconnect();
+}
 
-function Breakable({ children }) {
-  const [phase, setPhase] = useState('idle'); // idle | loading | broken
-  const [armed, setArmed] = useState(false); // the package's isShattered
-  const [gone, setGone] = useState(false); // the row has been captured and hidden
-  const [debris, setDebris] = useState('shown');
+/** Lets the reader break its contents with the real `domolition` package, loaded on the first click. */
+function Breakable({ children, onBrokenChange }) {
+  const [phase, setPhase] = useState('idle'); // idle | breaking | gone
   const [restored, setRestored] = useState(false);
   const hostRef = useRef(null);
-  const moduleRef = useRef(null);
-  const gridRef = useRef({ rows: 6, cols: 16 });
+  const contentRef = useRef(null);
+  const handleRef = useRef(null);
+
+  useEffect(() => () => handleRef.current?.reset(), []);
 
   const breakIt = useCallback(async () => {
     if (phase !== 'idle') return;
-    setPhase('loading');
+    setPhase('breaking');
+    setRestored(false);
+    onBrokenChange(true);
     posthog.capture('domolition_triggered');
+    const unpin = pinEffectToPage();
     try {
-      moduleRef.current ??= await import('domolition');
-      // Aim for roughly 64px square pieces, whatever shape the row is.
-      const rect = hostRef.current?.getBoundingClientRect();
-      const piece = 64;
-      const clamp = (n) => Math.min(24, Math.max(4, Math.round(n)));
-      gridRef.current = rect
-        ? { rows: clamp(rect.height / piece), cols: clamp(rect.width / piece) }
-        : { rows: 6, cols: 16 };
-      setDebris('shown');
-      setGone(false);
-      setPhase('broken');
+      const { shatter } = await import('domolition/vanilla');
+      // Above the page, below the sticky bar (z-40).
+      handleRef.current = shatter(contentRef.current, { effect: 'disintegrate', zIndex: 39 });
+      await handleRef.current.finished;
+      setPhase('gone');
     } catch {
+      // The package leaves the column as it found it, so it can be tried again.
       setPhase('idle');
+      onBrokenChange(false);
+    } finally {
+      unpin();
     }
-  }, [phase]);
-
-  // Mount the wrapper first, then flip its declarative isShattered prop, so
-  // the package's own mount effects can't reset the trigger.
-  useEffect(() => {
-    if (phase === 'broken') setArmed(true);
-  }, [phase]);
-
-  // The package hides the row (opacity 0) once its bitmap is captured. Only
-  // then does "Put it back" appear, so it never sits over an intact row.
-  useEffect(() => {
-    const host = hostRef.current;
-    if (phase !== 'broken' || !host) return;
-    const check = () => {
-      const hidden = [...host.querySelectorAll('div')].some((d) => d.style.opacity === '0');
-      if (hidden) setGone(true);
-    };
-    const observer = new MutationObserver(check);
-    observer.observe(host, { subtree: true, attributes: true, attributeFilter: ['style'] });
-    return () => observer.disconnect();
-  }, [phase]);
-
-  // The rubble clears itself once you scroll on.
-  useEffect(() => {
-    if (phase !== 'broken') return;
-    const startY = window.scrollY;
-    const onScroll = () => {
-      if (Math.abs(window.scrollY - startY) > 160) setDebris('hidden');
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [phase]);
-
-  useEffect(() => {
-    const host = hostRef.current;
-    if (!host || (!gone && !restored)) return;
-    const active = document.activeElement;
-    if (active !== document.body && !host.contains(active)) return;
-    host.querySelector(gone ? '[data-restore]' : '[data-break]')?.focus({ preventScroll: true });
-  }, [gone, restored]);
+  }, [phase, onBrokenChange]);
 
   const putBack = () => {
-    setDebris('hidden');
-    window.setTimeout(() => {
-      setArmed(false);
-      setGone(false);
-      setPhase('idle');
-      setRestored(true);
-    }, 240);
+    handleRef.current?.reset();
+    setPhase('idle');
+    setRestored(true);
+    onBrokenChange(false);
   };
 
-  // Stable, so the package never restarts its simulation on a re-render.
-  const onComplete = useCallback(() => {}, []);
-
-  const content = children({ breakIt, busy: phase !== 'idle' });
-  const Wrapper = moduleRef.current?.RageQuitWrapper;
+  // Keep keyboard focus in the column as its controls swap.
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host || (phase !== 'gone' && !restored)) return;
+    const active = document.activeElement;
+    if (active !== document.body && !host.contains(active)) return;
+    host.querySelector(phase === 'gone' ? '[data-restore]' : '[data-break]')?.focus({ preventScroll: true });
+  }, [phase, restored]);
 
   return (
-    <div ref={hostRef} className="debris-host relative" data-debris={debris}>
-      {phase === 'broken' && Wrapper ? (
-        <div className="[&>div]:!block [&>div]:!w-full">
-          <Wrapper
-            effect="grid"
-            isShattered={armed}
-            rows={gridRef.current.rows}
-            cols={gridRef.current.cols}
-            onShatterComplete={onComplete}
-          >
-            {content}
-          </Wrapper>
-        </div>
-      ) : (
-        <div className={restored ? 'rise' : undefined}>{content}</div>
-      )}
+    <div ref={hostRef} className="relative">
+      {/* With reduced motion the package only hides the column, so fade it here. */}
+      <div
+        ref={contentRef}
+        inert={phase === 'gone'}
+        className={`motion-reduce:transition-opacity motion-reduce:duration-200 ${restored ? 'rise' : ''}`}
+      >
+        {children({ breakIt, busy: phase !== 'idle' })}
+      </div>
 
-      {gone && (
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <button
-            type="button"
-            onClick={putBack}
-            data-restore
-            className="btn btn-primary pointer-events-auto rise"
-            style={{ animationDelay: '400ms' }}
-          >
+      {phase === 'gone' && (
+        <div className="absolute inset-0 flex items-center justify-center">
+          <button type="button" onClick={putBack} data-restore className="btn btn-primary rise">
             Put it back
           </button>
         </div>
@@ -214,7 +176,6 @@ function Breakable({ children }) {
     </div>
   );
 }
-
 
 function liveLink(project) {
   if (project.live) return { href: project.live, label: `Visit ${project.liveLabel}`, external: true, kind: 'live' };
@@ -384,7 +345,7 @@ function BuildLinks({ project }) {
 
 function Brief({ project, fine, breakIt, busy }) {
   return (
-    <div className="bg-bg">
+    <div>
       {!fine && (
         <img
           src={project.poster}
@@ -421,6 +382,7 @@ function Brief({ project, fine, breakIt, busy }) {
 /** Smaller builds as the paper's "In brief" column. Hovering one shows its picture beside the cursor. */
 function Briefs() {
   const [active, setActive] = useState(null);
+  const [broken, setBroken] = useState(null);
   const fine = useFinePointer();
   return (
     <section aria-labelledby="briefs-heading" className={`${PAGE} pt-16 md:pt-24 pb-8`}>
@@ -438,14 +400,21 @@ function Briefs() {
           >
             {i > 0 && <Rule axis="y" className="hidden md:block absolute left-0 top-8 bottom-8 w-px" delay={0.12 * i} />}
             {b.breakable ? (
-              <Breakable>{({ breakIt, busy }) => <Brief project={b} fine={fine} breakIt={breakIt} busy={busy} />}</Breakable>
+              <Breakable
+                onBrokenChange={(on) => {
+                  setBroken(on ? b.slug : null);
+                  setActive(null); // no preview over the restored column until the cursor comes back
+                }}
+              >
+                {({ breakIt, busy }) => <Brief project={b} fine={fine} breakIt={breakIt} busy={busy} />}
+              </Breakable>
             ) : (
               <Brief project={b} fine={fine} />
             )}
           </article>
         ))}
       </div>
-      <CursorPreview items={builds.map((b) => ({ id: b.slug, src: b.poster }))} activeId={active} />
+      <CursorPreview items={builds.map((b) => ({ id: b.slug, src: b.poster }))} activeId={active === broken ? null : active} />
     </section>
   );
 }
