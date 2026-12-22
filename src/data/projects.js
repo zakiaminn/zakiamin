@@ -212,7 +212,7 @@ evidence
   },
 };
 
-export const featuredProjects = [zoneDocketProject, trxProject, batinProject];
+export const featuredProjects = [trxProject, zoneDocketProject, batinProject];
 
 export const projects = [
   {
