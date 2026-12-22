@@ -178,19 +178,19 @@ function liveLink(project) {
   return null;
 }
 
-/** The front page's three columns: each project's teaser, with a jump to its spread below. */
+/** The front page's three columns: each project's picture, name and tagline, linked to its spread below. */
 function FrontColumns() {
   return (
     <div className={PAGE}>
       <div className="flex items-baseline justify-between gap-4 pt-5 pb-4 border-b border-rule">
         <h2 id="work-heading" className="label">Selected work</h2>
-        <p className="text-sm text-ink-3 hidden sm:block">Each story continues below</p>
+        <p className="text-sm text-ink-3">Each story continues below</p>
       </div>
-      <div className="grid md:grid-cols-3">
+      <div className="grid md:grid-cols-3 md:-mx-5">
         {featured.map((p, i) => (
           <article
             key={p.slug}
-            className={`relative py-8 ${i > 0 ? 'md:pl-8 border-t md:border-t-0 border-rule' : ''} ${i < 2 ? 'md:pr-8' : ''}`}
+            className={`relative py-8 md:px-5 ${i > 0 ? 'border-t md:border-t-0 border-rule' : ''}`}
           >
             {i > 0 && <Rule axis="y" className="hidden md:block absolute left-0 top-8 bottom-8 w-px" delay={0.15 * i} />}
             <a
@@ -210,11 +210,7 @@ function FrontColumns() {
               <h3 className="mt-5 text-[1.75rem] leading-[1.05] font-bold tracking-[-0.03em] text-ink">
                 <span className="sig">{p.title}</span>
               </h3>
-              <p className="mt-1.5 text-ink-2">{p.tagline}</p>
-              <p className="mt-4 text-[15px] leading-relaxed text-ink-2 pretty">{p.summary}</p>
-              <p className="mt-5 text-sm text-ink-3">
-                {p.statusLine} <span aria-hidden="true">·</span> <span className="font-medium text-ink">Continued below</span>
-              </p>
+              <p className="mt-1.5 text-ink-2 balance">{p.tagline}</p>
             </a>
           </article>
         ))}
@@ -245,7 +241,8 @@ function Spread({ project, night = false }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.95', 'start 0.15'] });
   const open = useTransform(scrollYProgress, [0, 1], unfold ? [0, 1] : [1, 1], { clamp: true });
   const inset = useTransform(open, (v) => `${(1 - v) * 52}%`);
-  const clipPath = useMotionTemplate`inset(0 ${inset} 0 0)`;
+  // 1px of slack on every side, or a fractional height shaves the picture's hairline border off.
+  const clipPath = useMotionTemplate`inset(-1px calc(${inset} - 1px) -1px -1px)`;
   const crease = useTransform(open, (v) => `${100 - (1 - v) * 52}%`);
   const creaseOpacity = useTransform(open, [0.9, 1], [1, 0]);
   const cta = liveLink(project);
@@ -254,10 +251,10 @@ function Spread({ project, night = false }) {
     <section id={project.slug} ref={ref} aria-labelledby={`${project.slug}-title`} className={night ? 'night' : ''}>
       <div className={`${PAGE} py-16 md:py-24`}>
         <header className="grid lg:grid-cols-12 gap-x-10 gap-y-3 items-end pb-6 border-b border-rule">
-          <h3 id={`${project.slug}-title`} className="lg:col-span-7 font-bold text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[0.98] tracking-[-0.035em] text-ink">
+          <h3 id={`${project.slug}-title`} className="lg:col-span-8 font-bold text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[0.98] tracking-[-0.035em] text-ink">
             <MaskLines inView lines={[project.title]} />
           </h3>
-          <p className="lg:col-span-5 text-xl text-ink-2 pretty lg:pb-2">{project.tagline}</p>
+          <p className="lg:col-span-4 text-xl text-ink-2 balance lg:pb-2">{project.tagline}</p>
         </header>
 
         <div className="mt-10 grid lg:grid-cols-12 gap-10">
@@ -360,7 +357,7 @@ function Brief({ project, fine, breakIt, busy }) {
           }
         />
       </h3>
-      <p className="mt-1.5 text-ink-2">{project.tagline}</p>
+      <p className="mt-1.5 text-ink-2 balance">{project.tagline}</p>
       <p className="mt-4 text-[15px] leading-relaxed text-ink-2 pretty">{project.summary}</p>
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
         {breakIt && (
@@ -385,11 +382,11 @@ function Briefs() {
         <h2 id="briefs-heading" className="label text-ink">In brief</h2>
         <p className="text-sm text-ink-3 hidden sm:block">Smaller builds, each with its source</p>
       </div>
-      <div className="grid md:grid-cols-3">
+      <div className="grid md:grid-cols-3 md:-mx-5">
         {builds.map((b, i) => (
           <article
             key={b.slug}
-            className={`relative py-8 ${i > 0 ? 'md:pl-8 border-t md:border-t-0 border-rule' : ''} ${i < 2 ? 'md:pr-8' : ''}`}
+            className={`relative py-8 md:px-5 ${i > 0 ? 'border-t md:border-t-0 border-rule' : ''}`}
             onPointerEnter={() => setActive(b.slug)}
             onPointerLeave={() => setActive(null)}
           >

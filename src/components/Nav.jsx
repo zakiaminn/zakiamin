@@ -83,10 +83,10 @@ export function Masthead({ mastRef }) {
 
   return (
     <header id="top" ref={mastRef} className={`${PAGE} pt-4 sm:pt-6`}>
-      <div className="flex items-center justify-between gap-4 pb-3 text-[13px] sm:text-sm text-ink-3">
+      <div className="flex items-center justify-between gap-4 md:grid md:grid-cols-[1fr_auto_1fr] pb-3 text-[13px] sm:text-sm text-ink-3">
         <span>{facts.city}</span>
         <span className="hidden md:block"><Dateline /></span>
-        <span>Open to a {profile.seeking}</span>
+        <span className="md:justify-self-end">Open to a {profile.seeking}</span>
       </div>
 
       <MastRules inView={false} />
@@ -101,7 +101,7 @@ export function Masthead({ mastRef }) {
 
       <MastRules inView={false} flip />
 
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 lg:grid lg:grid-cols-[1fr_auto_1fr] py-3 text-sm">
         <span className="text-ink-2">{facts.school}</span>
         <nav aria-label="Sections" className="hidden md:flex items-center gap-7">
           {LINKS.map((link) => (
@@ -110,7 +110,7 @@ export function Masthead({ mastRef }) {
             </a>
           ))}
         </nav>
-        <a href="#resume" onClick={trackResume} className="btn btn-sm">Résumé</a>
+        <a href="#resume" onClick={trackResume} className="btn btn-sm lg:justify-self-end">Résumé</a>
       </div>
     </header>
   );
@@ -131,7 +131,7 @@ export function StickyBar({ show }) {
 
   return (
     <Motion.div
-      className="fixed inset-x-0 top-0 z-40 border-b border-rule bg-[color-mix(in_srgb,var(--bg)_92%,transparent)] backdrop-blur-md"
+      className="fixed inset-x-0 top-0 z-40 border-b border-rule bg-bg"
       initial={false}
       animate={{ y: visible ? '0%' : '-102%' }}
       transition={{ duration: visible ? 0.28 : 0.18, ease: EASE }}

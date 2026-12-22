@@ -79,7 +79,8 @@ export default function Footer() {
           >
             <Motion.span
               ref={emailRef}
-              className="nameplate inline-block whitespace-nowrap"
+              // The nameplate's tight line box ends above the @ and g, and the mask would cut them flat.
+              className="nameplate inline-block whitespace-nowrap pb-[0.12em]"
               variants={{
                 hidden: reduce ? { opacity: 0 } : { y: '105%' },
                 shown: { opacity: 1, y: '0%', transition: { duration: reduce ? 0.3 : 1, ease: EASE_EXPO } },
@@ -91,7 +92,7 @@ export default function Footer() {
         </div>
         <MastRules flip />
 
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 lg:grid lg:grid-cols-[1fr_auto_1fr] py-5">
           <div className="flex flex-wrap items-center gap-3">
             <a href={`mailto:${profile.email}`} onClick={external('email')} className="btn btn-primary">Email me</a>
             <CopyEmail />
@@ -113,7 +114,7 @@ export default function Footer() {
               </a>
             </li>
           </ul>
-          <span className="text-sm text-ink-3">{facts.city}, open to remote</span>
+          <span className="text-sm text-ink-3 lg:justify-self-end">{facts.city}, open to remote</span>
         </div>
       </div>
 
