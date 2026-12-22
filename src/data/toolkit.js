@@ -2,14 +2,14 @@
 // projects whose code uses it; the full list of skills is in profile.js, for
 // the résumé. Each name is a project's slug, or `site` for this one.
 export const toolkit = [
-  { tool: 'React', usedIn: ['zonedocket', 'trx', 'batin', 'domolition', 'site'] },
-  { tool: 'Python', usedIn: ['zonedocket', 'trx', 'batin', 'frankensorter'] },
-  { tool: 'TypeScript', usedIn: ['zonedocket', 'trx', 'batin', 'domolition'] },
-  { tool: 'GitHub Actions', usedIn: ['zonedocket', 'trx', 'batin', 'domolition'] },
-  { tool: 'Tailwind CSS', usedIn: ['zonedocket', 'trx', 'batin', 'site'] },
-  { tool: 'PostgreSQL', usedIn: ['zonedocket', 'trx', 'batin'] },
-  { tool: 'SQL', usedIn: ['zonedocket', 'trx', 'batin'] },
-  { tool: 'Next.js', usedIn: ['zonedocket', 'trx', 'batin'] },
+  { tool: 'React', usedIn: ['trx', 'zonedocket', 'batin', 'domolition', 'site'] },
+  { tool: 'Python', usedIn: ['trx', 'zonedocket', 'batin', 'frankensorter'] },
+  { tool: 'TypeScript', usedIn: ['trx', 'zonedocket', 'batin', 'domolition'] },
+  { tool: 'GitHub Actions', usedIn: ['trx', 'zonedocket', 'batin', 'domolition'] },
+  { tool: 'Tailwind CSS', usedIn: ['trx', 'zonedocket', 'batin', 'site'] },
+  { tool: 'PostgreSQL', usedIn: ['trx', 'zonedocket', 'batin'] },
+  { tool: 'SQL', usedIn: ['trx', 'zonedocket', 'batin'] },
+  { tool: 'Next.js', usedIn: ['trx', 'zonedocket', 'batin'] },
   { tool: 'FastAPI', usedIn: ['zonedocket', 'batin'] },
   { tool: 'Redis', usedIn: ['zonedocket', 'batin'] },
   { tool: 'Docker', usedIn: ['zonedocket', 'batin'] },

@@ -3,18 +3,10 @@
 // in the case-study dialogs.
 import { featuredProjects, projects } from './projects';
 
-const [zoneDocket, trx, batin] = featuredProjects;
+const [trx, zoneDocket, batin] = featuredProjects;
 const pick = (list, indexes) => indexes.map((i) => list[i]).filter(Boolean);
 
 export const featured = [
-  {
-    ...zoneDocket,
-    slug: 'zonedocket',
-    statusLine: `Live at ${zoneDocket.liveLabel}`,
-    summary:
-      'A weekly digest and alert feed that tells GTA builders, designers and planning consultants what is coming up for planning approval.',
-    top: pick(zoneDocket.highlights, [0, 3, 5]),
-  },
   {
     ...trx,
     slug: 'trx',
@@ -22,6 +14,14 @@ export const featured = [
     summary:
       'A simulated market where GitHub repos trade like stocks. Every price comes from six public numbers on the repo, put through one versioned formula.',
     top: pick(trx.highlights, [0, 1, 2]),
+  },
+  {
+    ...zoneDocket,
+    slug: 'zonedocket',
+    statusLine: `Live at ${zoneDocket.liveLabel}`,
+    summary:
+      'A weekly digest and alert feed that tells GTA builders, designers and planning consultants what is coming up for planning approval.',
+    top: pick(zoneDocket.highlights, [0, 3, 5]),
   },
   {
     ...batin,
