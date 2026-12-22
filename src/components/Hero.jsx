@@ -3,14 +3,14 @@ import HalftonePortrait from './HalftonePortrait';
 import { MaskLines, Reveal } from '@/components/ui/motion';
 import { PAGE } from '@/components/Nav';
 import posthog from '@/lib/posthog';
-import zakiPhoto from '../assets/zaki-photo.png';
+import zakiPortrait from '../assets/zaki-portrait.webp';
 
 /** The lead story: the headline, and the halftone portrait as the front-page photo. */
 export default function Hero() {
   return (
     <section aria-labelledby="hero-heading" className={PAGE}>
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] border-b-2 border-ink">
-        <div className="flex flex-col pt-8 pb-10 lg:pt-10 lg:pr-12">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_min(36vw,32.2rem)] lg:grid-rows-[auto_1fr] border-b-2 border-ink">
+        <div className="pt-8 lg:pt-10 lg:pr-12">
           <h1 id="hero-heading" className="font-bold text-[clamp(2.6rem,5.4vw,4.75rem)] leading-[0.98] tracking-[-0.035em] text-ink">
             <MaskLines
               delay={0.55}
@@ -49,16 +49,17 @@ export default function Hero() {
               Open the résumé
             </a>
           </Reveal>
-
-          <blockquote className="mt-auto pt-10">
-            <p className="text-sm text-ink-3 pretty">“To live without risk is to risk without living.”</p>
-          </blockquote>
         </div>
 
-        <figure className="pt-2 pb-8 lg:pt-10 lg:pl-10 max-w-sm mx-auto w-full lg:max-w-none">
+        {/* Below lg the quote and the portrait share a row, and the portrait stands on the fold. */}
+        <blockquote className="relative z-10 col-start-1 row-start-2 pt-10 self-start max-w-[36%] sm:max-w-none lg:self-end lg:pb-10">
+          <p className="text-sm text-ink-3 pretty">“To live without risk is to risk without living.”</p>
+        </blockquote>
+
+        <figure className="col-start-1 row-start-2 self-end justify-self-end w-[74%] max-w-[21rem] pt-4 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:w-full lg:max-w-none lg:pt-6">
           <HalftonePortrait
-            src={zakiPhoto}
-            crop={[1 / 6, 0.2, 0.5, 0.5]}
+            src={zakiPortrait}
+            aspect={612 / 540}
             label="Halftone portrait of Zaki Amin Ahmad, printed as a grid of dots"
           />
         </figure>
