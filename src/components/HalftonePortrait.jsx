@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
-const COLS = 52;
-const ROWS = 69; // matches the 3:4 plate
+const CELL = 3.2; // px between dots, at every size: fine enough to print glasses and eyes
+const MIN_COLS = 48;
 const FLOOR = 0.16; // every opaque pixel keeps a small dot, so the silhouette stays unbroken
 const CAP = 0.86; // the heaviest ink stops short of solid, so dark cloth keeps its texture
 const INFLUENCE = 95; // px radius of the cursor's pull
@@ -11,6 +11,9 @@ const INTRO_SWEEP = 760; // ms from the first row starting to the last
 const INTRO_DOT = 420; // ms for one dot to reach full size
 const RIPPLE_SPEED = 0.95; // px per ms
 const RIPPLE_WIDTH = 46; // px, the thickness of the ring
+const HOVER_LIFT = CELL * 0.7; // how far a dot is pushed; under one cell, so the gap at the cursor stays tiny
+const RIPPLE_LIFT = CELL * 0.87;
+const SHADES = 16; // steps of fade and of accent; dots that share a shade are filled together
 const INK_FALLBACK = [22, 22, 14];
 const PAPER_FALLBACK = [250, 250, 249];
 const ACCENT_FALLBACK = [111, 122, 0];
@@ -35,13 +38,12 @@ function jitter(i) {
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 export default function HalftonePortrait({
   src,
-  crop = [0, 0, 1, 1],
+  aspect,
   className = '',
   label = 'Portrait',
 }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
-  const cropKey = crop.join(',');
 
   useEffect(() => {
     const container = containerRef.current;
@@ -53,9 +55,11 @@ export default function HalftonePortrait({
     let reduced = motionQuery.matches;
     let onScreen = true;
     let frame = null;
-    let tone = null; // Float32Array of normalized ink weight, COLS*ROWS
+    let cols = 0; // the grid follows the plate's width, so the dots stay the same size
+    let rows = 0;
+    let tone = null; // Float32Array of normalized ink weight, cols*rows
     let firstRow = 0; // the print pass spans only the rows that carry ink
-    let rowSpan = ROWS;
+    let rowSpan = 1;
     let introStart = null; // set when the plate first renders
     let ripples = [];
     const mouse = { x: -9999, y: -9999, active: false };
@@ -75,15 +79,15 @@ export default function HalftonePortrait({
     const buildTone = () => {
       if (!sample) return;
       const { lum, alpha, min, range } = sample;
-      const next = new Float32Array(COLS * ROWS);
-      let top = ROWS, bottom = 0;
-      for (let i = 0; i < COLS * ROWS; i++) {
+      const next = new Float32Array(cols * rows);
+      let top = rows, bottom = 0;
+      for (let i = 0; i < cols * rows; i++) {
         let norm = Math.max((lum[i] - min) / range, 0);
         if (inkIsDark) norm = 1 - norm;
         norm = CAP * Math.pow(norm, 0.85);
         next[i] = alpha[i] > 0.05 ? (FLOOR + (1 - FLOOR) * norm) * alpha[i] : 0;
         if (next[i] >= MIN_WEIGHT) {
-          const row = Math.floor(i / COLS);
+          const row = Math.floor(i / cols);
           if (row < top) top = row;
           if (row > bottom) bottom = row;
         }
@@ -95,36 +99,25 @@ export default function HalftonePortrait({
 
     const img = new Image();
     img.src = src;
-    img.onload = () => {
+    // Read the photo at the grid's size. Runs again when a resize changes the grid.
+    const readPhoto = () => {
+      const next = Math.max(MIN_COLS, Math.round(container.getBoundingClientRect().width / CELL));
+      if (next === cols) return;
+      cols = next;
+      rows = Math.round(cols / aspect);
       const grid = document.createElement('canvas');
-      grid.width = COLS;
-      grid.height = ROWS;
+      grid.width = cols;
+      grid.height = rows;
       const gctx = grid.getContext('2d');
 
-      // Frame the crop, then cover-fit it into the COLS x ROWS grid.
-      const [cx, cy, cw, ch] = cropKey.split(',').map(Number);
-      const fx = cx * img.width, fy = cy * img.height;
-      const fw = cw * img.width, fh = ch * img.height;
-      const dstAspect = COLS / ROWS;
-      let sx, sy, sw, sh;
-      if (fw / fh > dstAspect) {
-        sh = fh;
-        sw = sh * dstAspect;
-        sx = fx + (fw - sw) / 2;
-        sy = fy;
-      } else {
-        sw = fw;
-        sh = sw / dstAspect;
-        sx = fx;
-        sy = fy + (fh - sh) / 2;
-      }
-      gctx.drawImage(img, sx, sy, sw, sh, 0, 0, COLS, ROWS);
+      gctx.imageSmoothingQuality = 'high';
+      gctx.drawImage(img, 0, 0, cols, rows);
 
-      const { data } = gctx.getImageData(0, 0, COLS, ROWS);
-      const lum = new Float32Array(COLS * ROWS);
-      const alpha = new Float32Array(COLS * ROWS);
+      const { data } = gctx.getImageData(0, 0, cols, rows);
+      const lum = new Float32Array(cols * rows);
+      const alpha = new Float32Array(cols * rows);
       let min = 1, max = 0;
-      for (let i = 0; i < COLS * ROWS; i++) {
+      for (let i = 0; i < cols * rows; i++) {
         const r = data[i * 4], g = data[i * 4 + 1], b = data[i * 4 + 2], a = data[i * 4 + 3];
         const l = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
         lum[i] = l;
@@ -136,6 +129,10 @@ export default function HalftonePortrait({
       }
       sample = { lum, alpha, min, range: Math.max(max - min, 0.05) };
       buildTone();
+    };
+
+    img.onload = () => {
+      readPhoto();
       if (reduced) container.dataset.ready = 'true';
       request();
     };
@@ -155,8 +152,8 @@ export default function HalftonePortrait({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, rect.width, rect.height);
 
-      const cellW = rect.width / COLS;
-      const cellH = rect.height / ROWS;
+      const cellW = rect.width / cols;
+      const cellH = rect.height / rows;
       const maxRadius = Math.min(cellW, cellH) * 0.58;
 
       // Intro progress. Under reduced motion the plate is simply there.
@@ -174,9 +171,11 @@ export default function HalftonePortrait({
       const reach = Math.hypot(rect.width, rect.height) + RIPPLE_WIDTH;
       ripples = ripples.filter((rp) => (now - rp.t0) * RIPPLE_SPEED < reach);
 
-      for (let row = 0; row < ROWS; row++) {
-        for (let col = 0; col < COLS; col++) {
-          const idx = row * COLS + col;
+      const shades = new Map(); // shade -> [x, y, radius, ...]
+
+      for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < cols; col++) {
+          const idx = row * cols + col;
           const weight = tone[idx];
           if (weight < MIN_WEIGHT) continue;
 
@@ -206,8 +205,8 @@ export default function HalftonePortrait({
               const t = 1 - dist / INFLUENCE;
               boost = t * t;
               if (dist > 0.001) {
-                liftX = (dx / dist) * boost * 4;
-                liftY = (dy / dist) * boost * 4;
+                liftX = (dx / dist) * boost * HOVER_LIFT;
+                liftY = (dy / dist) * boost * HOVER_LIFT;
               }
             }
           }
@@ -224,22 +223,30 @@ export default function HalftonePortrait({
               const k = band * band * energy;
               if (k > boost) boost = k;
               if (dist > 0.001) {
-                liftX += (dx / dist) * k * 5;
-                liftY += (dy / dist) * k * 5;
+                liftX += (dx / dist) * k * RIPPLE_LIFT;
+                liftY += (dy / dist) * k * RIPPLE_LIFT;
               }
             }
           }
 
           const radius = Math.min(maxRadius, maxRadius * (weight * 0.92 + 0.08) * (1 + boost * 0.65)) * grow;
-          const r = Math.round(ink[0] + (accent[0] - ink[0]) * boost);
-          const g = Math.round(ink[1] + (accent[1] - ink[1]) * boost);
-          const b = Math.round(ink[2] + (accent[2] - ink[2]) * boost);
-
-          ctx.beginPath();
-          ctx.arc(cx + liftX, cy + liftY, radius, 0, Math.PI * 2);
-          ctx.fillStyle = alpha < 1 ? `rgba(${r}, ${g}, ${b}, ${alpha})` : `rgb(${r}, ${g}, ${b})`;
-          ctx.fill();
+          const shade = Math.round(alpha * SHADES) * (SHADES + 1) + Math.round(boost * SHADES);
+          let dots = shades.get(shade);
+          if (!dots) shades.set(shade, (dots = []));
+          dots.push(cx + liftX, cy + liftY, radius);
         }
+      }
+
+      for (const [shade, dots] of shades) {
+        const accentShare = (shade % (SHADES + 1)) / SHADES;
+        const [r, g, b] = ink.map((c, i) => Math.round(c + (accent[i] - c) * accentShare));
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${Math.floor(shade / (SHADES + 1)) / SHADES})`;
+        ctx.beginPath();
+        for (let i = 0; i < dots.length; i += 3) {
+          ctx.moveTo(dots[i] + dots[i + 2], dots[i + 1]);
+          ctx.arc(dots[i], dots[i + 1], dots[i + 2], 0, Math.PI * 2);
+        }
+        ctx.fill();
       }
 
       // Keep going only while something is still moving.
@@ -283,7 +290,10 @@ export default function HalftonePortrait({
       if (ripples.length > 4) ripples.shift();
       request();
     };
-    const handleResize = () => request();
+    const handleResize = () => {
+      if (sample) readPhoto();
+      request();
+    };
     const handleMotionChange = () => {
       reduced = motionQuery.matches;
       if (reduced) {
@@ -330,14 +340,15 @@ export default function HalftonePortrait({
       schemeQuery.removeEventListener('change', handleSchemeChange);
       motionQuery.removeEventListener('change', handleMotionChange);
     };
-  }, [src, cropKey]);
+  }, [src, aspect]);
 
   return (
     <div
       ref={containerRef}
       role="img"
       aria-label={label}
-      className={`relative aspect-[3/4] w-full select-none motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:duration-300 motion-reduce:data-[ready=true]:opacity-100 ${className}`}
+      style={{ aspectRatio: aspect }}
+      className={`relative w-full select-none motion-reduce:opacity-0 motion-reduce:transition-opacity motion-reduce:duration-300 motion-reduce:data-[ready=true]:opacity-100 ${className}`}
     >
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
     </div>
