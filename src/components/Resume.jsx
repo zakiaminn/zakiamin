@@ -8,7 +8,7 @@ import {
 } from '@/components/ui/dialog';
 import { profile, skillGroups, timeline } from '@/data/profile';
 import { featuredProjects, projects } from '@/data/projects';
-import { YearSpan } from '@/components/Experience';
+import { WorkLink, YearSpan } from '@/components/Experience';
 import posthog from '@/lib/posthog';
 
 const education = timeline.filter((t) => t.kind === 'education');
@@ -24,13 +24,14 @@ function Section({ title, children }) {
   );
 }
 
-function Entry({ rail, heading, detail }) {
+function Entry({ rail, heading, detail, children }) {
   return (
     <div className="grid md:grid-cols-[150px_1fr] gap-1 md:gap-8">
       <div className="text-sm md:pt-1">{rail}</div>
       <div>
         <h4 className="font-semibold text-lg tracking-[-0.01em] text-ink">{heading}</h4>
         {detail && <p className="text-ink-2 leading-relaxed mt-1">{detail}</p>}
+        {children}
       </div>
     </div>
   );
@@ -106,7 +107,9 @@ export default function Resume() {
 
           <Section title="Experience">
             {experience.map((e) => (
-              <Entry key={e.id} rail={<YearSpan start={e.start} end={e.end} />} heading={e.role} detail={e.detail} />
+              <Entry key={e.id} rail={<YearSpan start={e.start} end={e.end} />} heading={e.role} detail={e.detail}>
+                {e.link && <WorkLink item={e} />}
+              </Entry>
             ))}
           </Section>
 
