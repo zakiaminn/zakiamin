@@ -15,11 +15,11 @@ export const profile = {
 export const skillGroups = [
   {
     label: 'Languages',
-    items: ['JavaScript', 'TypeScript', 'Python', 'SQL', 'Java', 'C', 'C++', 'C#', 'HTML / CSS', 'Bash', 'Assembly (MIPS, x86)'],
+    items: ['JavaScript', 'TypeScript', 'Python', 'SQL', 'Java', 'Swift', 'C', 'C++', 'C#', 'HTML / CSS', 'Bash', 'Assembly (MIPS, x86)'],
   },
   {
     label: 'Frameworks',
-    items: ['React', 'Next.js', 'Node / Express', 'FastAPI', 'Spring Boot', 'ASP.NET Core', '.NET MAUI', 'Blazor', 'Tailwind CSS', 'Vite', 'Framer Motion', 'three.js', 'Streamlit'],
+    items: ['React', 'Next.js', 'Node / Express', 'FastAPI', 'Spring Boot', 'ASP.NET Core', '.NET MAUI', 'Blazor', 'SwiftUI', 'Tailwind CSS', 'Vite', 'Framer Motion', 'three.js', 'Streamlit'],
   },
   {
     label: 'Data',
