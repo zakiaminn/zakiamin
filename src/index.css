@@ -91,6 +91,10 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Browsers turn optical sizing back on for form controls, which sets a button
+   about 8% wider than a link beside it. */
+button, input, select, textarea { font-optical-sizing: inherit; }
+
 body {
   background-color: var(--bg);
   color: var(--ink);

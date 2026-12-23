@@ -20,8 +20,8 @@ export const featured = [
     slug: 'zonedocket',
     statusLine: `Live at ${zoneDocket.liveLabel}`,
     summary:
-      'A weekly digest and alert feed that tells GTA builders, designers and planning consultants what is coming up for planning approval.',
-    top: pick(zoneDocket.highlights, [0, 3, 5]),
+      'Type a Toronto address and see which building variances were approved or refused nearby since 2017. A free Monday email covers what’s coming up for planning approval in five GTA towns.',
+    top: pick(zoneDocket.highlights, [0, 1, 2]),
   },
   {
     ...batin,
