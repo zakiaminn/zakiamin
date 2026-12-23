@@ -123,19 +123,21 @@ const batinProject = {
 
 const zoneDocketProject = {
   title: 'ZoneDocket',
-  tagline: 'Every planning hearing near your work, in one Monday email',
+  tagline: 'Planning decisions near your project, and what’s coming up',
   description:
-    "A weekly digest and alert feed that tells GTA builders, designers and planning consultants what is coming up for planning approval. It reads council, planning committee and Committee of Adjustment agendas and minutes for Toronto, Oakville, Burlington, Mississauga and Milton, plus Toronto's open data on development applications, and turns each land-use item into a structured record: address, file numbers, ward, hearing time, height in storeys, applicant and decision. Each Monday a reader gets one ordered list by town, section and application type, matched to the towns, addresses and project types they care about, and every fact links back to the town's own page.",
+    "ZoneDocket shows builders, designers and planning consultants what the Committee of Adjustment decided around an address in Toronto, Oakville and Burlington, and sends a free Monday email of what's coming up for planning approval in five GTA towns. It reads agendas and minutes from Oakville, Burlington, Mississauga and Milton, plus Toronto's open data, and turns each planning item into a record: address, file number, ward, hearing time, height, applicant and decision. Anyone can check a Toronto address without an account. Paid plans add the full map of past decisions and email alerts on saved searches.",
   longform: [
-    "ZoneDocket answers one question for people who build in the GTA: what is coming up for planning approval near my work this week? Five towns publish the answer in council, planning committee and Committee of Adjustment agendas and minutes, spread across different portals, bodies and formats. ZoneDocket reads all of them, plus Toronto's open data on development and Committee of Adjustment applications, turns every land-use item into a record with its address, file numbers, ward, hearing time, height and decision, and sends each reader one ordered list every Monday. Every fact links back to the town's own page, and anything the town's text doesn't state is left empty instead of guessed.",
+    "ZoneDocket answers two questions for people who build in the GTA: what did the Committee of Adjustment decide near my project, and what's coming up? The committee rules on minor variances, which are permission to build a little outside the zoning by-law. Its decisions are public, but they're spread across city data files and meeting minutes in different portals and formats. ZoneDocket reads them into one database. Type a Toronto address and it shows how many variances were approved, refused or withdrawn within 250 metres since 2017, and the three nearest files. A paid plan adds the full list on a map and email alerts on saved searches, and a free Monday email lists what's coming up in five towns. Every item links back to the town's own page, and anything the town's text doesn't state is left empty instead of guessed.",
     "Oakville, Burlington, Mississauga and Milton all publish on the same meeting platform, eSCRIBE, so one connector covers all four. It calls the same meeting list endpoint the portal's own page uses, fetches each HTML agenda and minutes page, and splits it into items. The crawler names itself in its user agent with a contact address, reads robots.txt first, makes at most one request per second per host, and stores every raw page once, keyed by its sha256, so nothing is fetched twice. The first six-month Oakville sync came back with 51 meetings, 74 pages and 1,530 items.",
     "Then the limits. Every file on those portals (agenda PDFs, staff reports, public notices) sits behind a Cloudflare browser check, and Toronto's council site answers every automated request, robots.txt included, with a 403 from Akamai. Both are bot checks, and ZoneDocket doesn't work around bot checks: no faked browser, no headless browser. So it's built on the HTML agendas and minutes it is allowed to read, and links out to the PDFs, which open fine in a reader's own browser. Toronto comes in through the City's open data portal instead, which publishes both application datasets daily.",
     "Reading the pages is mostly learning each town's habits. Oakville's Committee of Adjustment agendas title a hearing with nothing but its file number and address, and the decision lives in the minutes as a motion. Council by-laws are listed by number only, and one motion under the last of them passes the whole list, sometimes \"with the exception of\" one, while a by-law that failed says so in its own title. Burlington's Committee of the Whole only recommends and council decides two weeks later, so its votes show as \"Recommended for approval\", never as a decision. File numbers come in shapes like A/026/2026, B 26/05, OPA.1315.13 and 24T-26002/1312, and the rules know each town's.",
-    "None of that counts until it's measured. A labelling page shows each stored item's text beside a form, and the land-use answer and the type always start empty, so a label is never just the rules' own answer copied back. 201 labelled items across the four eSCRIBE towns live in the repo, and a scorer grades the rules on them before and after every change: whether each item was split out whole, its type, and its address, file number and decision, where an empty field counts as right when the text doesn't state it. The targets are 95% for splitting and 90% for the rest. Every rule change gets a version number and its scores are recorded against it. On Oakville, decisions went from 9 of 17 right on the second version of the rules to 17 of 17.",
+    "A past decision only helps if you can find the ones nearby. Every address in an agenda or a city file is matched to the town's own address points, about 525,000 of them in Toronto, and the matcher never guesses between two streets that both fit: the free check asks which one you meant. PostGIS then finds the decided files from 100 metres to 5 kilometres away, narrowed by outcome, by how recent it is and, in Toronto, by kind of work. The same data runs a public page of totals. By mid-December 2026 Toronto's committee had decided 28,283 minor variance files since 2017, and it approved 92.2% of them.",
+    "None of that counts until it's measured. A labelling page shows each stored item's text beside a form, and the land-use answer and the type always start empty, so a label is never just the rules' own answer copied back. 201 labelled items across the four eSCRIBE towns live in the repo, and a scorer grades the rules on them before and after every change: whether each item was split out whole, its type, and its address, file number and decision, where an empty field counts as right when the text doesn't state it. The targets are 95% for splitting and 90% for the rest. Every rule change gets a version number and its scores are recorded against it. On Oakville, decisions went from 9 of 17 right on the second version of the rules to every one. The rules now meet every target but one: they name the right type for 164 of the 201, or 82%.",
     "The scores carry a caveat I keep right next to them: the rules were written from the same six months of meetings the test sets come from, and 51 of the 201 labelled items share an item, an address or a file number with the rule tests. Leaving those out, the rules alone still score between 90% and 100% on address, file number and decision in Burlington, Mississauga and Milton. To keep that honest over time, a monthly check picks a fresh set only from meetings held after the rules were written, scores it beside the test set, and no rule is ever written from a fresh label.",
     "Toronto taught me to date things by when they appear. The City posts a Committee of Adjustment decision about a week after its hearing, and a new development file reaches the open data about two weeks after it was submitted. Both are dated by the day they happened, so a digest that looked seven days back missed most of them. Now each event keeps the time a sync first saw it, and the digest picks decisions and filings by that, so each one shows once, in the week it appeared, still carrying its hearing's day. A decision that changes, deferred and then approved, counts as new again, because that's news. Running the same files twice changes nothing.",
-    "The digest is an email, which means writing HTML like it's 2005: table layout and inline styles only, since mail apps strip most CSS and web fonts, with a fixed 600-pixel page and Georgia for Outlook on Windows, and a plain text version beside it carrying the same content. Each issue is grouped by town, then Coming up, Recently heard and New applications, then application type with counts, and every entry links to the town's own page or PDF rather than a copy.",
-    "It all runs on one server under Docker Compose: Postgres 16 with PostGIS, Redis, the FastAPI service, the arq workers and the Next.js site, every port bound to localhost. zonedocket.com comes in through a Cloudflare Tunnel that dials out from the server, so no port is open at all. One proxy decides who gets what on every request. The SSH tunnel and staff signed in through Cloudflare Access, whose token is checked against the team's keys, issuer, audience and expiry, get the whole app. Everyone else gets the public pages and a single POST, the sign-up form, which refuses posts from other sites, catches bots with a hidden field and allows five tries per address in ten minutes. Any other path is a 404 and any other method a 405. A deploy ships only the last commit, and a source that keeps failing or brings nothing new for 14 days raises an alert on the admin page.",
+    "The Monday email goes out by itself. On Sunday evening I get a preview that says who gets what, and I can hold the issue. From 7 on Monday morning each reader gets their own copy, built from the towns and Toronto wards they picked, once. Alerts on saved searches follow the same rule: each match is written down before its email is sent, so nothing goes out twice. The emails themselves are HTML like it's 2005, with table layout and inline styles because mail apps strip most CSS, and a plain text version beside it.",
+    "Accounts and payments came last. People sign in with an emailed link, a password, Google or Microsoft, and a new account gets 14 days of the paid plan without a card. After that Stripe takes the payment, and only Stripe's own signed message can change a plan. Each one is checked against the signing secret and refused if it's more than five minutes old, so nothing a browser says after checkout is trusted. The free address check is open to anyone, so it's limited to a few a day. It counts visitors by a scrambled code that starts over daily, and it never writes down the address they typed.",
+    "It all runs on one server under Docker Compose: Postgres 16 with PostGIS, Redis, the FastAPI service, the arq workers and the Next.js site. The two ports it opens are bound to localhost, and zonedocket.com comes in through a Cloudflare Tunnel that dials out from the server, so nothing is open to the internet. One proxy decides who gets what on every request. The SSH tunnel and staff signed in through Cloudflare Access, whose token is checked against the team's keys, issuer, audience and expiry, get the whole app. Everyone else gets a fixed list of pages and forms, and anything off that list, the admin pages included, is a 404. A deploy ships only the last commit, and a source that keeps failing or brings nothing new for 14 days raises an alert on the admin page.",
   ],
   pullQuote:
     'The day after 30 Committee of Adjustment hearings, Toronto’s open data held one decision. A digest that looked a week back would have missed nearly all of them.',
@@ -143,34 +145,35 @@ const zoneDocketProject = {
     { stage: 'Fetch', nodes: ['eSCRIBE (4 towns)', 'Toronto open data'], note: 'HTML agendas and minutes, daily open data files' },
     { stage: 'Store', nodes: ['PostgreSQL / PostGIS'], note: 'Every raw page kept once, by sha256' },
     { stage: 'Read', nodes: ['Splitter', 'Extraction rules'], note: 'Graded against 201 labelled items' },
-    { stage: 'Send', nodes: ['Monday digest', 'zonedocket.com'], note: 'HTML and plain text, every fact linked to the town' },
+    { stage: 'Place', nodes: ['Address matcher'], note: 'Matched to each town’s own address points' },
+    { stage: 'Serve', nodes: ['zonedocket.com', 'Monday email', 'Alerts'], note: 'Every item linked to the town’s own page' },
   ],
   pipelineNote: 'One server under Docker Compose, reached through a Cloudflare Tunnel with no open ports.',
   highlights: [
     {
       skill: 'Data pipeline',
-      title: 'Agendas from five towns, read into one schema',
-      proof: 'Python workers on an arq queue sync each town’s agendas and minutes on a schedule, split them into items and pull out addresses, file numbers, hearing times and decisions.',
+      title: 'Five towns’ records, read into one schema',
+      proof: 'Python workers read four towns’ agendas and minutes every three hours and Toronto’s open data every day, then pull out addresses, file numbers, hearing times and decisions.',
+    },
+    {
+      skill: 'Maps and search',
+      title: 'Decisions near an address, on a map',
+      proof: 'Addresses are matched to the towns’ own address points, and PostGIS finds decided files from 100 metres to 5 kilometres away, by outcome and by year. Toronto goes back to 2017.',
+    },
+    {
+      skill: 'Testing',
+      title: 'Rules scored against labelled agendas',
+      proof: '201 labelled items grade the rules before and after every change. More than 3,000 tests run on every push to main, across the Python service and the web app.',
     },
     {
       skill: 'Data integrity',
       title: 'Unknown stays empty',
-      proof: 'If the town’s text doesn’t state a fact, the field is left blank instead of guessed, and every item in the digest links back to the town’s own agenda or PDF.',
+      proof: 'If the town’s text doesn’t state a fact, the field is left blank instead of guessed. Imports are safe to run twice: reading the same files again changes nothing.',
     },
     {
-      skill: 'Idempotency',
-      title: 'Imports you can run twice',
-      proof: 'Toronto’s open data files load into applications and their events, and running the same files again changes nothing. Each event keeps the time it was first seen.',
-    },
-    {
-      skill: 'Testing',
-      title: 'Extraction scored against labelled agendas',
-      proof: '201 labelled items across four towns grade the rules before and after every change, against targets of 95% for splitting and 90% for type, address, file number and decision. CI runs over 500 pipeline tests on every push.',
-    },
-    {
-      skill: 'Email',
-      title: 'A digest that survives every mail app',
-      proof: 'The issue is built with table layout and inline styles so it holds up on phones, desktops and dark mode, and a plain text version ships beside it with the same content.',
+      skill: 'Payments',
+      title: 'Only Stripe can change a plan',
+      proof: 'Plans change on Stripe’s signed webhook and nothing else. Each event’s signature is checked, and one more than five minutes old is refused.',
     },
     {
       skill: 'Infrastructure',
@@ -178,20 +181,20 @@ const zoneDocketProject = {
       proof: 'Postgres with PostGIS, Redis, the FastAPI service and the Next.js site run under Docker Compose, and a Cloudflare Tunnel carries zonedocket.com in without exposing the server.',
     },
   ],
-  tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'arq / Redis', 'PostgreSQL / PostGIS', 'SQLAlchemy / Alembic', 'BeautifulSoup', 'Docker Compose', 'Cloudflare Tunnel', 'GitHub Actions'],
+  tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'arq / Redis', 'PostgreSQL / PostGIS', 'SQLAlchemy / Alembic', 'BeautifulSoup', 'MapLibre', 'Stripe', 'Docker Compose', 'Cloudflare Tunnel', 'GitHub Actions'],
   live: 'https://www.zonedocket.com',
   liveLabel: 'zonedocket.com',
   demoVideo: '/ZoneDocket-demo.mp4',
   poster: '/posters/zonedocket.jpg',
   demoSize: [1600, 900],
-  demoDuration: 27.8,
-  demoCaption: 'Recorded on zonedocket.com: a past issue, then one of its items opened on Burlington’s own agenda.',
+  demoDuration: 36.7,
+  demoCaption: 'Recorded on zonedocket.com: checking one Toronto address, then the committee’s numbers since 2017 and a past Monday email.',
   gallery: {
     images: [
-      { src: '/media/zonedocket-phone-light.jpg', size: [780, 1688], alt: 'The sample issue on a phone in light mode' },
-      { src: '/media/zonedocket-phone-dark.jpg', size: [780, 1688], alt: 'The sample issue on a phone in dark mode' },
+      { src: '/media/zonedocket-phone-check.jpg', size: [780, 1688], alt: 'An address check on a phone in light mode: 40 minor variance files near 560 Palmerston Ave, 33 of them approved' },
+      { src: '/media/zonedocket-phone-email.jpg', size: [780, 1688], alt: 'A past Monday email on a phone in dark mode: 105 planning items in four towns' },
     ],
-    caption: 'The same issue on a phone, in light and dark mode.',
+    caption: 'An address check in light mode, and a past Monday email in dark mode.',
   },
   report: {
     text: `fields, on the 37 land-use items
