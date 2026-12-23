@@ -216,6 +216,53 @@ export const featuredProjects = [trxProject, zoneDocketProject, batinProject];
 
 export const projects = [
   {
+    title: 'BetterNotchOut',
+    tagline: 'Your Mac’s notch, turned into a panel of tools',
+    summary:
+      'A free, open-source Mac app in Swift, now in beta. Point at the notch and it opens into your music, calendar, clipboard history, files and timers.',
+    description:
+      "A free, open-source Mac app, written in Swift and SwiftUI, that turns the notch into a panel of tools. Closed, it shows what's happening: a song, a timer, the next meeting. Point at it and it opens into a player, a calendar, clipboard history, a file shelf and timers, with more to switch on in Settings. On a display without a notch, it's a floating pill. It's built to stay quiet at rest: with the island closed, the limit is 0.3% of one processor core and 50 MB of memory, and a script in the repo measures the running app against it. It's an early beta that has only been run on one Mac so far.",
+    highlights: [
+      {
+        skill: 'Systems programming',
+        title: 'Reads what’s playing without polling',
+        proof: 'Since macOS 15.4, only processes Apple has approved can ask what’s playing. A small Objective-C library loaded into the system’s own Perl still gets an answer, and it sends a message only when something changes.',
+      },
+      {
+        skill: 'Architecture',
+        title: 'Features that register themselves',
+        proof: 'Each tool is a folder. The build finds the folders and the app finds the classes at launch, so adding a tool means editing no shared list.',
+      },
+      {
+        skill: 'Testing',
+        title: 'One test that covers every feature',
+        proof: 'It starts and stops each feature the app finds, and fails if one leaves a timer, observer or window behind. A new feature is covered as soon as its folder exists.',
+      },
+    ],
+    tech: ['Swift 6', 'SwiftUI', 'Objective-C', 'SQLite / GRDB', 'Swift Testing', 'GitHub Actions'],
+    github: 'https://github.com/zakiaminn/BetterNotchOut',
+    live: 'https://zakiaminn.github.io/BetterNotchOut/',
+    poster: '/posters/betternotchout.jpg',
+    posterAlt: 'The BetterNotchOut website, with the music player open from the notch at the top of the screen',
+    demoSize: [1600, 1000],
+    gallery: {
+      stacked: true,
+      images: [
+        {
+          src: '/media/betternotchout-clipboard.webp',
+          alt: 'The clipboard history tab: five recent copies, including a link, a color and a git command, with a search field above',
+          size: [1860, 846],
+        },
+        {
+          src: '/media/betternotchout-calendar.webp',
+          alt: 'The calendar tab: two days of events, with Join buttons on the video calls',
+          size: [1860, 756],
+        },
+      ],
+      caption: 'Clipboard history and the calendar, shown with sample data.',
+    },
+  },
+  {
     title: 'DOMolition',
     tagline: 'A UI you’re allowed to break',
     summary:

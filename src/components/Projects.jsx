@@ -178,21 +178,25 @@ function liveLink(project) {
   return null;
 }
 
-/** The front page's three columns: each project's picture, name and tagline, linked to its spread below. */
+/**
+ * The front page's three columns: each project's picture, name and tagline,
+ * linked to its spread below. A phone would stack them into a second copy of
+ * the same list, so it goes straight to the spreads.
+ */
 function FrontColumns() {
   return (
     <div className={PAGE}>
       <div className="flex items-baseline justify-between gap-4 pt-5 pb-4 border-b border-rule">
         <h2 id="work-heading" className="label">Selected work</h2>
-        <p className="text-sm text-ink-3">Each story continues below</p>
+        <p className="text-sm text-ink-3 hidden md:block">Each story continues below</p>
       </div>
-      <div className="grid md:grid-cols-3 md:-mx-5">
+      <div className="hidden md:grid md:grid-cols-3 md:-mx-5">
         {featured.map((p, i) => (
           <article
             key={p.slug}
-            className={`relative py-8 md:px-5 ${i > 0 ? 'border-t md:border-t-0 border-rule' : ''}`}
+            className="relative py-8 md:px-5"
           >
-            {i > 0 && <Rule axis="y" className="hidden md:block absolute left-0 top-8 bottom-8 w-px" delay={0.15 * i} />}
+            {i > 0 && <Rule axis="y" className="absolute left-0 top-8 bottom-8 w-px" delay={0.15 * i} />}
             <a
               href={`#${p.slug}`}
               onClick={() => posthog.capture('project_teaser_clicked', { project_title: p.title })}
@@ -387,7 +391,7 @@ function Brief({ project, fine, breakIt, busy }) {
   );
 }
 
-/** Smaller builds as the paper's "In brief" column. Hovering one shows its picture beside the cursor. */
+/** The other builds, as the paper's "In brief" columns. Hovering one shows its picture beside the cursor. */
 function Briefs() {
   const [active, setActive] = useState(null);
   const [broken, setBroken] = useState(null);
@@ -396,18 +400,18 @@ function Briefs() {
     <section aria-labelledby="briefs-heading" className={`${PAGE} pt-16 md:pt-24 pb-8`}>
       <div className="flex items-baseline justify-between gap-4 pb-4 border-b-2 border-ink">
         <h2 id="briefs-heading" className="label text-ink">In brief</h2>
-        <p className="text-sm text-ink-3 hidden sm:block">Smaller builds, each with its source</p>
+        <p className="text-sm text-ink-3 hidden sm:block">More builds, each with its source</p>
       </div>
-      <div className="grid md:grid-cols-3 md:-mx-5">
+      <div className="grid md:grid-cols-2 md:gap-x-10">
         {builds.map((b, i) => (
           <article
             key={b.slug}
             id={b.slug}
-            className={`relative py-8 md:px-5 ${i > 0 ? 'border-t md:border-t-0 border-rule' : ''}`}
+            className={`relative py-8 ${i > 0 ? 'border-t border-rule' : ''} ${i === 1 ? 'md:border-t-0' : ''}`}
             onPointerEnter={() => setActive(b.slug)}
             onPointerLeave={() => setActive(null)}
           >
-            {i > 0 && <Rule axis="y" className="hidden md:block absolute left-0 top-8 bottom-8 w-px" delay={0.12 * i} />}
+            {i % 2 === 1 && <Rule axis="y" className="hidden md:block absolute -left-5 top-8 bottom-8 w-px" delay={0.12 * i} />}
             {b.breakable ? (
               <Breakable
                 onBrokenChange={(on) => {
@@ -432,7 +436,7 @@ export default function Projects() {
   return (
     <section id="work" aria-labelledby="work-heading">
       <FrontColumns />
-      <div className="mt-8">
+      <div className="md:mt-8">
         <Spread project={featured[0]} />
         <Spread project={featured[1]} night />
         <Spread project={featured[2]} />

@@ -113,6 +113,19 @@ function Media({ project }) {
     );
   }
 
+  if (project.posterAlt) {
+    return (
+      <img
+        src={project.poster}
+        alt={project.posterAlt}
+        width={mw}
+        height={mh}
+        decoding="async"
+        className="block w-full h-auto border border-rule bg-surface-2"
+      />
+    );
+  }
+
   if (project.demoComingSoon) {
     return (
       <div className="border border-rule bg-surface w-full aspect-video flex flex-col items-center justify-center gap-2 px-6 text-center">
@@ -127,11 +140,11 @@ function Media({ project }) {
   return null;
 }
 
-/** Extra screenshots, shown side by side under the recording. */
+/** Extra screenshots: phones side by side, or wide ones (`stacked`) one above the other. */
 function Gallery({ gallery }) {
   return (
     <figure>
-      <div className="grid grid-cols-2 gap-4 max-w-[34rem]">
+      <div className={`grid gap-4 ${gallery.stacked ? '' : 'grid-cols-2 max-w-[34rem]'}`}>
         {gallery.images.map((img) => (
           <img
             key={img.src}
@@ -254,6 +267,7 @@ export default function CaseStudy({ project, trigger }) {
               <Media project={project} />
               <p className="text-ink-2 leading-relaxed">{project.description}</p>
               {project.highlights && <Highlights items={project.highlights} columns={2} />}
+              {project.gallery && <Gallery gallery={project.gallery} />}
               <TechLine tech={project.tech} title={project.title} />
               <ExternalLinks project={project} />
             </div>
