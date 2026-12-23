@@ -18,6 +18,7 @@ const SITE_EVENTS = [
   'project_link_clicked',
   'demo_video_played',
   'resume_viewed',
+  'resume_downloaded',
   'resume_link_clicked',
   'contact_link_clicked',
   'nav_link_clicked',

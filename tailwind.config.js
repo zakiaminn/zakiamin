@@ -40,9 +40,9 @@ export default {
       fontFamily: {
         // Bricolage reads, Spline counts. Everything read, every label, every
         // button and the wordmark is Bricolage; the mono is kept to the numbers.
-        bricolage: ['"Bricolage Grotesque"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        bricolage: ['"Bricolage Grotesque"', '"Bricolage Fallback"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
         // Default sans stays Bricolage so stray utilities stay on-brand.
-        sans: ['"Bricolage Grotesque"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        sans: ['"Bricolage Grotesque"', '"Bricolage Fallback"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
         mono: ['"Spline Sans Mono"', 'ui-monospace', '"SF Mono"', 'Menlo', 'monospace'],
       },
     },

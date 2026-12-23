@@ -260,7 +260,23 @@ function Spread({ project, night = false }) {
         <div className="mt-10 grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4 flex flex-col">
             <p className="text-lg leading-relaxed text-ink pretty">{project.summary}</p>
-            <p className="mt-4 text-sm text-ink-3">{project.statusLine}</p>
+            <p className="mt-4 text-sm text-ink-3">
+              {project.statusLine}
+              {project.github && (
+                <>
+                  {' · '}
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => posthog.capture('project_link_clicked', { project_title: project.title, link_type: 'github', project_type: 'featured' })}
+                    className="link py-3 whitespace-nowrap"
+                  >
+                    Source on GitHub<span className="sr-only"> for {project.title} (opens in a new tab)</span>
+                  </a>
+                </>
+              )}
+            </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <CaseStudy
                 project={project}

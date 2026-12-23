@@ -65,10 +65,21 @@ export default function Resume() {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent>
+      <DialogContent
+        label="Résumé"
+        actions={
+          <a
+            href={profile.resumePdf}
+            download
+            onClick={() => posthog.capture('resume_downloaded')}
+            className="btn btn-primary"
+          >
+            Download PDF
+          </a>
+        }
+      >
         <DialogHeader>
-          <p className="label text-brand-ink">Résumé</p>
-          <DialogTitle className="mt-3 pr-14">{profile.name}</DialogTitle>
+          <DialogTitle>{profile.name}</DialogTitle>
           <DialogDescription>
             {profile.role} · {profile.location}. Seeking a {profile.seeking}.
           </DialogDescription>

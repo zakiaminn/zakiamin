@@ -4,7 +4,8 @@ import { profile } from '@/data/profile';
 import { facts } from '@/data/skim';
 import { PAGE } from '@/components/Nav';
 import { MaskLines, MastRules } from '@/components/ui/motion';
-import { EASE_EXPO, useFitWidth } from '@/lib/motion';
+import { EASE_EXPO } from '@/lib/motion';
+import { EMAIL_EMS } from '@/lib/layout';
 import posthog from '@/lib/posthog';
 
 const external = (type) => () => posthog.capture('contact_link_clicked', { link_type: type });
@@ -50,9 +51,7 @@ function CopyEmail() {
  * email address. One unmistakable action, set at the page's biggest size.
  */
 export default function Footer() {
-  const emailRef = useRef(null);
   const reduce = useReducedMotion();
-  useFitWidth(emailRef);
   const link = 'sig font-medium text-ink inline-flex min-h-[44px] items-center';
 
   return (
@@ -68,7 +67,7 @@ export default function Footer() {
         </div>
 
         <MastRules />
-        <div data-fit-box className="py-3 sm:py-4">
+        <div className="nameplate-box py-3 sm:py-4">
           <Motion.a
             href={`mailto:${profile.email}`}
             onClick={external('email')}
@@ -78,9 +77,9 @@ export default function Footer() {
             viewport={{ once: true, margin: '0px 0px -10% 0px' }}
           >
             <Motion.span
-              ref={emailRef}
               // The nameplate's tight line box ends above the @ and g, and the mask would cut them flat.
               className="nameplate inline-block whitespace-nowrap pb-[0.12em]"
+              style={{ '--ems': EMAIL_EMS }}
               variants={{
                 hidden: reduce ? { opacity: 0 } : { y: '105%' },
                 shown: { opacity: 1, y: '0%', transition: { duration: reduce ? 0.3 : 1, ease: EASE_EXPO } },

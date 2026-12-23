@@ -1,7 +1,6 @@
-import React, { useRef, useSyncExternalStore } from 'react';
+import React, { useSyncExternalStore } from 'react';
 import { profile } from '@/data/profile';
-import { PAGE } from '@/lib/layout';
-import { useFitWidth } from '@/lib/motion';
+import { NAME_EMS, PAGE } from '@/lib/layout';
 import { MaskLines, MastRules, Reveal } from '@/components/ui/motion';
 
 // Where the front page's sections start. The résumé is in the masthead row
@@ -36,9 +35,6 @@ function RequestedPath() {
  * the lead story would be, and an index of what is inside.
  */
 export default function NotFoundPage() {
-  const nameRef = useRef(null);
-  useFitWidth(nameRef);
-
   return (
     <div className="relative min-h-screen flex flex-col bg-bg text-ink font-bricolage">
       <a href="#main" className="skip-link btn btn-solid">
@@ -53,12 +49,11 @@ export default function NotFoundPage() {
 
         <MastRules inView={false} />
 
-        <p data-fit-box className="py-3 sm:py-4">
+        <p className="nameplate-box py-3 sm:py-4">
           <a href="/" className="block overflow-hidden text-ink">
             <span
-              ref={nameRef}
               className="nameplate inline-block whitespace-nowrap mask-rise"
-              style={{ animationDuration: '1000ms', animationDelay: '300ms' }}
+              style={{ '--ems': NAME_EMS, animationDuration: '1000ms', animationDelay: '300ms' }}
             >
               <span className="email-swipe">{profile.name}</span>
             </span>

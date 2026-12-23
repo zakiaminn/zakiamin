@@ -11,7 +11,8 @@ export default function Hero() {
     <section aria-labelledby="hero-heading" className={PAGE}>
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_min(36vw,32.2rem)] lg:grid-rows-[auto_1fr] border-b-2 border-ink">
         <div className="pt-8 lg:pt-10 lg:pr-12">
-          <h1 id="hero-heading" className="font-bold text-[clamp(2.6rem,5.4vw,4.75rem)] leading-[0.98] tracking-[-0.035em] text-ink">
+          {/* The first line runs 7.75em, so a small phone gets the size that keeps it whole. */}
+          <h1 id="hero-heading" className="font-bold text-[max(min(2.6rem,(100vw-2.5rem)/7.85),min(5.4vw,4.75rem))] leading-[0.98] tracking-[-0.035em] text-ink">
             <MaskLines
               delay={0.55}
               lines={[

@@ -71,6 +71,7 @@ export function sampleStats(days) {
       event('project_link_clicked', 'DOMolition', 'npm', 3),
       event('project_link_clicked', 'FrankenSorter', 'github', 2),
       event('resume_viewed', '', '', 26),
+      event('resume_downloaded', '', '', 9),
       event('resume_link_clicked', '', 'hero', 14),
       event('resume_link_clicked', '', 'nav', 9),
       event('resume_link_clicked', '', 'footer', 3),

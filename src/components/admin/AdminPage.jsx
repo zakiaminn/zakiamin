@@ -244,8 +244,10 @@ function summarize(events) {
   const resumeViews = of('resume_viewed');
   const heroCta = sum(of('hero_cta_clicked'));
   const domolition = sum(of('domolition_triggered'));
+  const downloads = sum(of('resume_downloaded'));
   const around = [
     ...byDetail('nav_link_clicked', (d) => `${detailName(d)} in the nav`),
+    ...(downloads ? [{ key: 'resume-pdf', name: 'Downloaded the résumé', value: downloads }] : []),
     ...(heroCta ? [{ key: 'hero', name: 'See the work button', value: heroCta }] : []),
     ...(domolition ? [{ key: 'domolition', name: 'Broke DOMolition', value: domolition }] : []),
   ].sort((a, b) => b.value - a.value);
