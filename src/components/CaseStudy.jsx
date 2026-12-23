@@ -198,10 +198,9 @@ export default function CaseStudy({ project, trigger }) {
       }}
     >
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent>
+      <DialogContent label={hasLongform ? 'Case study' : 'Project'}>
         <DialogHeader>
-          <p className="label text-brand-ink">{hasLongform ? 'Case study' : 'Project'}</p>
-          <DialogTitle className="mt-3 pr-14">{project.title}</DialogTitle>
+          <DialogTitle>{project.title}</DialogTitle>
           <DialogDescription>{project.tagline}</DialogDescription>
         </DialogHeader>
 

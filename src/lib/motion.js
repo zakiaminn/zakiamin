@@ -37,21 +37,3 @@ export function useMedia(query, fallback = false) {
 }
 
 export const useFinePointer = () => useMedia('(hover: hover) and (pointer: fine)');
-
-/** Sizes an inline element so it runs the full width of its `[data-fit-box]` ancestor, like a printed nameplate. */
-export function useFitWidth(ref, max = 240) {
-  useIsoLayoutEffect(() => {
-    const el = ref.current;
-    const box = el?.closest('[data-fit-box]');
-    if (!el || !box) return;
-    const fit = () => {
-      el.style.fontSize = '100px';
-      el.style.fontSize = `${Math.min(max, (100 * box.clientWidth) / el.offsetWidth)}px`;
-    };
-    fit();
-    document.fonts?.ready.then(fit);
-    const ro = new ResizeObserver(fit);
-    ro.observe(box);
-    return () => ro.disconnect();
-  }, [ref, max]);
-}

@@ -8,6 +8,8 @@ export const profile = {
   email: 'zakiiaminn@gmail.com',
   github: 'https://github.com/zakiaminn',
   linkedin: 'https://www.linkedin.com/in/zakiamin/',
+  // The co-op résumé, without the phone number: this file is public.
+  resumePdf: '/ZakiAminAhmadResume.pdf',
 };
 
 export const skillGroups = [
@@ -50,10 +52,20 @@ export const timeline = [
     id: 'sheridan',
     kind: 'education',
     start: '2024',
-    end: null,
+    end: '2028',
     role: 'Computer Science, Sheridan College',
     detail:
-      'Specializing in data analytics: data pipelines, database management, and software architecture. The trading and analytics systems on this page were built outside of coursework.',
+      'An Honours Bachelor’s degree specializing in data analytics: data pipelines, database management, and software architecture. Graduating in April 2028. The trading and analytics systems on this page were built outside of coursework.',
+  },
+  {
+    id: 'ms-properties',
+    kind: 'experience',
+    start: '2026',
+    end: '2026',
+    role: 'Freelance Web Developer, MS\u00a0Properties',
+    detail:
+      'Designed and built the website for a Calgary company that rents out its own homes. Each home has its own page and photo gallery, and the sitemap and share images are generated from the same listing data. Built with Next.js and hosted on Cloudflare.',
+    link: { label: 'msproperties.ca', href: 'https://msproperties.ca' },
   },
   {
     id: 'freelance',

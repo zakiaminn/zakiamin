@@ -2,6 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Arial, resized to run as wide as Bricolage. It holds the page's shape until
+   the web font arrives, so nothing moves when they swap. */
+@font-face {
+  font-family: "Bricolage Fallback";
+  font-weight: 100 599;
+  src: local("Arial"), local("ArialMT"), local("Roboto");
+  size-adjust: 93%;
+  ascent-override: 100%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Bricolage Fallback";
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 90%;
+  ascent-override: 103%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Nameplate Fallback";
+  font-weight: 100 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 67%;
+}
+
 :root {
   color-scheme: light;
   --bg: #FAFAF9;   --surface: #F1F1EE;   --surface-2: #E9E9E5;
@@ -59,7 +86,7 @@ html {
   font-optical-sizing: none;
   /* Anchor jumps land below the 64px sticky bar instead of under it. */
   scroll-padding-top: 4rem;
-  font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Bricolage Grotesque", "Bricolage Fallback", "Helvetica Neue", Arial, sans-serif;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
@@ -69,7 +96,7 @@ body {
   color: var(--ink);
   overflow-x: hidden;
   margin: 0;
-  font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Bricolage Grotesque", "Bricolage Fallback", "Helvetica Neue", Arial, sans-serif;
 }
 ::selection {
   background: var(--brand);
@@ -137,7 +164,7 @@ body {
   border-radius: 999px;
   background: var(--btn-fill);
   color: var(--ink);
-  font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Bricolage Grotesque", "Bricolage Fallback", "Helvetica Neue", Arial, sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.005em;
@@ -174,8 +201,12 @@ body {
 .btn-icon { width: 2.75rem; padding: 0; }
 .btn-sm.btn-icon { width: 2.25rem; }
 
-/* The masthead and the closing address: Bricolage at its narrowest and heaviest. */
+/* The masthead and the closing address: Bricolage at its narrowest and heaviest,
+   sized to fill the column. `--ems` is how wide the words run at 1em. */
+.nameplate-box { container-type: inline-size; }
 .nameplate {
+  font-family: "Bricolage Grotesque", "Nameplate Fallback", "Helvetica Neue", Arial, sans-serif;
+  font-size: min(240px, calc(100cqi / var(--ems)));
   font-weight: 800;
   font-stretch: 75%;
   font-variation-settings: 'opsz' 96, 'wdth' 75;
@@ -231,6 +262,8 @@ a:focus-visible .email-swipe { background-size: 100% 0.085em; }
   z-index: 50;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* Focus and jumps land below the dialog's sticky bar. */
+  scroll-padding-top: 5rem;
   background: var(--bg);
   border: 1px solid var(--rule);
 }

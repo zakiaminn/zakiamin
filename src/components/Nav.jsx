@@ -1,12 +1,12 @@
-import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import { m as Motion } from 'framer-motion';
 import { profile } from '@/data/profile';
 import { facts } from '@/data/skim';
-import { EASE, useFitWidth } from '@/lib/motion';
+import { EASE } from '@/lib/motion';
 import { MastRules } from '@/components/ui/motion';
 import posthog from '@/lib/posthog';
 import Mark from '@/components/Mark';
-import { PAGE } from '@/lib/layout';
+import { NAME_EMS, PAGE } from '@/lib/layout';
 
 export { Mark, PAGE };
 
@@ -29,27 +29,46 @@ function useActiveSection() {
     if (!sections.length) return;
 
     const visible = new Map();
+    // On a tall screen the page ends before the last section reaches the top,
+    // so that section also counts once nearly all of it is showing.
+    const last = sections.at(-1);
+    let atEnd = false;
+    const update = () => {
+      let best = '';
+      let bestRatio = 0;
+      for (const [id, ratio] of visible) {
+        if (ratio > bestRatio) {
+          best = id;
+          bestRatio = ratio;
+        }
+      }
+      setActive(atEnd ? last.id : best);
+    };
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) visible.set(entry.target.id, entry.intersectionRatio);
           else visible.delete(entry.target.id);
         }
-        let best = '';
-        let bestRatio = 0;
-        for (const [id, ratio] of visible) {
-          if (ratio > bestRatio) {
-            best = id;
-            bestRatio = ratio;
-          }
-        }
-        setActive(best);
+        update();
       },
       { rootMargin: '-72px 0px -55% 0px', threshold: [0, 0.25, 0.5, 0.75] }
     );
 
+    const endObserver = new IntersectionObserver(
+      ([entry]) => {
+        atEnd = entry.intersectionRatio >= 0.9;
+        update();
+      },
+      { threshold: 0.9 }
+    );
+
     sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
+    endObserver.observe(last);
+    return () => {
+      observer.disconnect();
+      endObserver.disconnect();
+    };
   }, []);
 
   return active;
@@ -78,9 +97,6 @@ const trackResume = () => posthog.capture('resume_link_clicked', { source: 'nav'
 
 /** The nameplate: the name runs the full width of the column, hung between the thin-gap-thick rules. */
 export function Masthead({ mastRef }) {
-  const nameRef = useRef(null);
-  useFitWidth(nameRef);
-
   return (
     <header id="top" ref={mastRef} className={`${PAGE} pt-4 sm:pt-6`}>
       <div className="flex items-center justify-between gap-4 md:grid md:grid-cols-[1fr_auto_1fr] pb-3 text-[13px] sm:text-sm text-ink-3">
@@ -91,9 +107,9 @@ export function Masthead({ mastRef }) {
 
       <MastRules inView={false} />
 
-      <p data-fit-box className="py-3 sm:py-4 text-ink">
+      <p className="nameplate-box py-3 sm:py-4 text-ink">
         <span className="block overflow-hidden">
-          <span ref={nameRef} className="nameplate inline-block whitespace-nowrap mask-rise" style={{ animationDuration: '1000ms', animationDelay: '300ms' }}>
+          <span className="nameplate inline-block whitespace-nowrap mask-rise" style={{ '--ems': NAME_EMS, animationDuration: '1000ms', animationDelay: '300ms' }}>
             Zaki Amin Ahmad
           </span>
         </span>
