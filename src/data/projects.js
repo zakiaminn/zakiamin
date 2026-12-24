@@ -49,8 +49,8 @@ const trxProject = {
   liveLabel: 'therepo.exchange',
   demoVideo: '/TRX-demo.mp4',
   poster: '/posters/trx.jpg',
-  demoSize: [1600, 900],
-  demoDuration: 34.4,
+  demoSize: [1920, 1080],
+  demoDuration: 18,
   pullQuote:
     "The API worked locally and died in prod with two different errors: Supabase's direct DB hostname is IPv6-only, and Render couldn't route IPv6 at all.",
 };
@@ -116,7 +116,7 @@ const batinProject = {
   demoVideo: '/Batin-demo.mp4',
   poster: '/posters/batin.jpg',
   demoSize: [1600, 900],
-  demoDuration: 40.5,
+  demoDuration: 14.3,
   demoCaption: 'Recorded on the real engine, with the board as of the Sep 25, 2026 close. No sample data.',
   pullQuote: 'Twelve analyses said no. The thirteenth cleared its bar by 5 basis points, so I call it about even odds and locked a second test for 2028.',
 };
@@ -186,8 +186,8 @@ const zoneDocketProject = {
   liveLabel: 'zonedocket.com',
   demoVideo: '/ZoneDocket-demo.mp4',
   poster: '/posters/zonedocket.jpg',
-  demoSize: [1600, 900],
-  demoDuration: 36.7,
+  demoSize: [1920, 1080],
+  demoDuration: 14.9,
   demoCaption: 'Recorded on zonedocket.com: checking one Toronto address, then the committee’s numbers since 2017 and a past Monday email.',
   gallery: {
     images: [
