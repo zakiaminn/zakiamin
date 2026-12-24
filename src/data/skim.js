@@ -12,7 +12,7 @@ export const featured = [
     slug: 'trx',
     statusLine: `Live at ${trx.liveLabel}`,
     summary:
-      'A simulated market where GitHub repos trade like stocks. Every price comes from six public numbers on the repo, put through one versioned formula.',
+      'A simulated market where GitHub repos trade like stocks. Every hour, one versioned formula prices each repo by its size and how fast it’s gaining stars. A demo account lets you trade without an email address.',
     top: pick(trx.highlights, [0, 1, 2]),
   },
   {
