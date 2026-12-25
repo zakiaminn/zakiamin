@@ -305,7 +305,7 @@ export const projects = [
     demoLoop: true,
     demoCaption: 'Glass, grid, then implode: three of the seven engines, recorded in the package’s demo app.',
     poster: '/posters/domolition.jpg',
-    demoSize: [1280, 686],
+    demoSize: [1600, 1000],
   },
   {
     title: 'Wallbreak',
