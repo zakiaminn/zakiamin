@@ -303,9 +303,9 @@ export const projects = [
     npm: 'https://www.npmjs.com/package/domolition',
     demoVideo: '/DOMolition-demo.mp4',
     demoLoop: true,
-    demoCaption: 'Glass, grid, then implode: three of the seven engines, recorded in the package’s demo app.',
+    demoCaption: 'Melt, glass, then disintegrate: three of the seven engines, recorded on the demo page, which breaks a copy of ZoneDocket’s front page.',
     poster: '/posters/domolition.jpg',
-    demoSize: [1280, 686],
+    demoSize: [1600, 1000],
   },
   {
     title: 'Wallbreak',
