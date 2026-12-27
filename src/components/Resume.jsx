@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -9,6 +9,7 @@ import {
 import { profile, skillGroups, timeline } from '@/data/profile';
 import { featuredProjects, projects } from '@/data/projects';
 import { WorkLink, YearSpan } from '@/components/Experience';
+import { useHashDialog } from '@/lib/useHashDialog';
 import posthog from '@/lib/posthog';
 
 const education = timeline.filter((t) => t.kind === 'education');
@@ -38,34 +39,27 @@ function Entry({ rail, heading, detail, children }) {
 }
 
 export default function Resume() {
-  const [open, setOpen] = useState(
-    () => typeof window !== 'undefined' && window.location.hash === '#resume'
-  );
+  const [open, setOpen] = useHashDialog('#resume');
 
-  // The hash is the source of truth: back/forward, a pasted #resume link, and
-  // the on-page "Résumé" anchors all flow through here.
+  // The "Résumé" links are plain #resume anchors, so they work before the
+  // script loads. After that their clicks open the dialog through the hook.
   useEffect(() => {
-    const sync = () => setOpen(window.location.hash === '#resume');
-    window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
-  }, []);
+    const onClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!e.target.closest('a[href="#resume"]')) return;
+      e.preventDefault();
+      setOpen(true);
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [setOpen]);
 
   useEffect(() => {
     if (open) posthog.capture('resume_viewed');
   }, [open]);
 
-  const handleOpenChange = (next) => {
-    // Closing clears the hash without stacking a history entry.
-    if (!next && window.location.hash === '#resume') {
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-    } else if (next && window.location.hash !== '#resume') {
-      history.replaceState(null, '', '#resume');
-    }
-    setOpen(next);
-  };
-
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent
         label="Résumé"
         actions={
