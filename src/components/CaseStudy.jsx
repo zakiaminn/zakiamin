@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -10,6 +10,7 @@ import {
 import { Tabs, SegmentedTabsList, TabsContent } from '@/components/ui/tabs';
 import { Highlights, TechLine } from '@/components/ProjectBits';
 import { usePrefersReducedMotion } from '@/lib/motion';
+import { useHashDialog } from '@/lib/useHashDialog';
 import posthog from '@/lib/posthog';
 
 const TABS = [
@@ -198,16 +199,20 @@ function Pipeline({ project }) {
 
 export default function CaseStudy({ project, trigger }) {
   const [tab, setTab] = useState('overview');
+  const [open, setOpen] = useHashDialog(`#${project.slug}-case-study`);
   const hasLongform = Array.isArray(project.longform) && project.longform.length > 0;
   const [lede, ...rest] = hasLongform ? project.longform : [];
 
+  useEffect(() => {
+    if (open) posthog.capture('case_study_opened', { project_title: project.title, has_longform: hasLongform });
+  }, [open, project.title, hasLongform]);
+
   return (
     <Dialog
-      onOpenChange={(open) => {
-        if (open) {
-          setTab('overview');
-          posthog.capture('case_study_opened', { project_title: project.title, has_longform: hasLongform });
-        }
+      open={open}
+      onOpenChange={(next) => {
+        if (next) setTab('overview');
+        setOpen(next);
       }}
     >
       <DialogTrigger asChild>{trigger}</DialogTrigger>
