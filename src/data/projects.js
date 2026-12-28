@@ -125,6 +125,8 @@ const batinProject = {
   poster: '/posters/batin.jpg',
   demoSize: [1600, 900],
   demoDuration: 14.3,
+  // The recording opens on the sales page, so this says what it is wherever the recording shows.
+  demoNote: 'The product I meant to license to trading firms. Its signal failed my tests, and I never sold it.',
   demoCaption: 'Recorded on the real engine, with the board as of the Sep 25, 2026 close. No sample data.',
   pullQuote: 'Twelve analyses said no. The thirteenth cleared its bar by 5 basis points, so I call it about even odds and locked a second test for 2028.',
 };
