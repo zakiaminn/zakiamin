@@ -1,15 +1,16 @@
-# Zaki Amin Ahmad
+# zakiamin.com
 
-My portfolio for the co-op
-**Live:** [zakiamin.com](https://zakiamin.com)
+My portfolio, laid out like the front page of a newspaper: seven things I've built, and my résumé.
 
+<p>
+<a href="https://www.zakiamin.com/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/front-page-dark.webp">
+    <img src="docs/pictures/front-page-light.webp" alt="The front page of zakiamin.com: a full-width nameplate, the headline I turned GitHub into a stock market, and a portrait printed in dots">
+  </picture>
+</a>
+</p>
 
+**[Visit zakiamin.com](https://www.zakiamin.com/)**
 
-## Private analytics at /admin/
-
-`/admin/` is a dashboard of the site's PostHog numbers. It isn't linked from the site, isn't in the sitemap and is marked `noindex`. Cloudflare Access (Zero Trust) guards `www.zakiamin.com/admin`, so only the allowed email can sign in. The page itself holds no data: it asks the Worker for `/admin/api/stats`, and the Worker checks the Access login token before it queries PostHog (`worker/access.js`, `worker/stats.js`).
-
-- Settings that aren't secret live in `vars` in `wrangler.jsonc`: `POSTHOG_API_HOST`, `POSTHOG_PROJECT_ID`, `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`.
-- The PostHog personal API key (read-only `query:read` scope) is the `POSTHOG_PERSONAL_API_KEY` secret. Set it in the Cloudflare dashboard under Workers, zakiamin, Settings, Variables and Secrets, or with `npx wrangler secret put POSTHOG_PERSONAL_API_KEY`.
-- Locally, `npm run dev` and `/admin/?sample` show made-up numbers. To call the real API under `npx wrangler dev`, put `ADMIN_LOCAL_DEV=true` (which skips the login check on localhost only) and the key in a gitignored `.dev.vars`.
-- The "Stop counting this browser" switch on the page keeps your own visits out of the numbers in that browser.
+Built with React, Vite and Tailwind CSS, and hosted on Cloudflare. To run it, use Node 22.12 or later and `npm install && npm run dev`. The rest is in the [guide](docs/guide.md).
