@@ -109,7 +109,10 @@ function Media({ project }) {
     return (
       <figure>
         {video}
-        <figcaption className="mt-3 text-sm text-ink-3">{project.demoCaption}</figcaption>
+        <figcaption className="mt-3 text-sm text-ink-3">
+          {project.demoNote && <p className="mb-1.5 text-base text-ink pretty">{project.demoNote}</p>}
+          {project.demoCaption}
+        </figcaption>
       </figure>
     );
   }

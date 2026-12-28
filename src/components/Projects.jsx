@@ -71,23 +71,26 @@ function DemoVideo({ project, frame = (video) => video }) {
           style={{ aspectRatio: `${w} / ${h}` }}
         />
       )}
-      <figcaption className="mt-3 flex items-center gap-3 text-sm text-ink-3">
-        <button type="button" onClick={toggle} className="btn btn-sm btn-icon" aria-pressed={!playing}>
-          <span className="sr-only">{playing ? 'Pause the recording' : 'Play the recording'}</span>
-          <svg viewBox="0 0 12 12" className="w-2.5 h-2.5" fill="currentColor" aria-hidden="true">
-            {playing ? (
-              <>
-                <rect x="2.5" y="1.5" width="2.5" height="9" rx="0.6" />
-                <rect x="7" y="1.5" width="2.5" height="9" rx="0.6" />
-              </>
-            ) : (
-              <path d="M3 1.8v8.4a.5.5 0 0 0 .76.43l6.9-4.2a.5.5 0 0 0 0-.86l-6.9-4.2A.5.5 0 0 0 3 1.8z" />
-            )}
-          </svg>
-        </button>
-        <span>
-          Screen recording, muted · <span className="num text-ink-2">{formatDuration(project.demoDuration)}</span>
-        </span>
+      <figcaption className="mt-3 text-sm text-ink-3">
+        <div className="flex items-center gap-3">
+          <button type="button" onClick={toggle} className="btn btn-sm btn-icon" aria-pressed={!playing}>
+            <span className="sr-only">{playing ? 'Pause the recording' : 'Play the recording'}</span>
+            <svg viewBox="0 0 12 12" className="w-2.5 h-2.5" fill="currentColor" aria-hidden="true">
+              {playing ? (
+                <>
+                  <rect x="2.5" y="1.5" width="2.5" height="9" rx="0.6" />
+                  <rect x="7" y="1.5" width="2.5" height="9" rx="0.6" />
+                </>
+              ) : (
+                <path d="M3 1.8v8.4a.5.5 0 0 0 .76.43l6.9-4.2a.5.5 0 0 0 0-.86l-6.9-4.2A.5.5 0 0 0 3 1.8z" />
+              )}
+            </svg>
+          </button>
+          <span>
+            Screen recording, muted · <span className="num text-ink-2">{formatDuration(project.demoDuration)}</span>
+          </span>
+        </div>
+        {project.demoNote && <p className="mt-3 text-base text-ink pretty">{project.demoNote}</p>}
       </figcaption>
     </figure>
   );
