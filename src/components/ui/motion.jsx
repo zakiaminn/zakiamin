@@ -109,6 +109,8 @@ export function Reveal({ children, delay = 0, y = 10, className = '', inView = t
 /**
  * A preview that trails the cursor over a list. Real pointers only; touch
  * devices get the image inline instead (each list handles that itself).
+ * The box always counts as on screen, so its images load as soon as they are
+ * in `items`: pass them once the list is near.
  */
 export function CursorPreview({ items, activeId, width = 340 }) {
   const fine = useFinePointer();
@@ -172,7 +174,6 @@ export function CursorPreview({ items, activeId, width = 340 }) {
             key={it.id}
             src={it.src}
             alt=""
-            loading="lazy"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-200"
             style={{ opacity: it.id === activeId ? 1 : 0 }}

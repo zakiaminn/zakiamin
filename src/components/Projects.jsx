@@ -404,8 +404,10 @@ function Briefs() {
   const [active, setActive] = useState(null);
   const [broken, setBroken] = useState(null);
   const fine = useFinePointer();
+  const ref = useRef(null);
+  const near = useInView(ref, NEAR);
   return (
-    <section aria-labelledby="briefs-heading" className={`${PAGE} pt-16 md:pt-24 pb-8`}>
+    <section ref={ref} aria-labelledby="briefs-heading" className={`${PAGE} pt-16 md:pt-24 pb-8`}>
       <div className="flex items-baseline justify-between gap-4 pb-4 border-b-2 border-ink">
         <h2 id="briefs-heading" className="label text-ink">In brief</h2>
         <p className="text-sm text-ink-3 hidden sm:block">More builds, each with its source</p>
@@ -435,7 +437,10 @@ function Briefs() {
           </article>
         ))}
       </div>
-      <CursorPreview items={builds.map((b) => ({ id: b.slug, src: b.poster }))} activeId={active === broken ? null : active} />
+      <CursorPreview
+        items={near ? builds.map((b) => ({ id: b.slug, src: b.poster })) : []}
+        activeId={active === broken ? null : active}
+      />
     </section>
   );
 }
