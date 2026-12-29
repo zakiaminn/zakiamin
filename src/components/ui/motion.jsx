@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { m as Motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
-import { EASE, EASE_EXPO, useFinePointer } from '@/lib/motion';
+import { EASE, EASE_EXPO, arrive, useFinePointer } from '@/lib/motion';
 
 const VIEWPORT = { once: true, margin: '0px 0px -12% 0px' };
 
@@ -23,11 +23,8 @@ export function MaskLines({ lines, delay = 0, stagger = 0.08, duration = 0.85, i
     ));
   }
   const variants = {
-    hidden: reduce ? { opacity: 0 } : { y: '110%' },
-    shown: (i) => ({
-      ...(reduce ? { opacity: 1 } : { y: '0%' }),
-      transition: { duration: reduce ? 0.3 : duration, ease: EASE_EXPO, delay: delay + i * stagger },
-    }),
+    hidden: { y: '110%' },
+    shown: (i) => arrive(reduce, { y: '0%' }, { duration, ease: EASE_EXPO, delay: delay + i * stagger }),
   };
   return lines.map((line, i) => (
     <Motion.span
@@ -56,16 +53,14 @@ export function Rule({ axis = 'x', origin, delay = 0, inView = true, tone = 'bg-
     );
   }
   const prop = axis === 'x' ? 'scaleX' : 'scaleY';
-  const hidden = reduce ? { opacity: 0 } : { [prop]: 0 };
-  const shown = reduce ? { opacity: 1 } : { [prop]: 1 };
+  const shown = arrive(reduce, { [prop]: 1 }, { duration: 0.9, ease: EASE, delay });
   return (
     <Motion.span
       aria-hidden="true"
       className={`block ${tone} ${className}`}
       style={{ transformOrigin: origin ?? (axis === 'x' ? 'left' : 'top') }}
-      initial={hidden}
+      initial={{ [prop]: 0 }}
       {...(inView ? { whileInView: shown, viewport: VIEWPORT } : { animate: shown })}
-      transition={{ duration: reduce ? 0.3 : 0.9, ease: EASE, delay }}
     />
   );
 }

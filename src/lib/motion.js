@@ -6,6 +6,17 @@ const QUERY = '(prefers-reduced-motion: reduce)';
 export const EASE = [0.22, 1, 0.36, 1];
 export const EASE_EXPO = [0.19, 1, 0.22, 1];
 
+/**
+ * The end state of an entrance that starts from a transform. The prerendered
+ * HTML can't know the visitor's setting, so everyone starts from the same
+ * hidden transform; with reduced motion it is undone in one step and the
+ * element fades in where it stands.
+ */
+export const arrive = (reduce, to, { duration, ease, delay = 0 }) =>
+  reduce
+    ? { ...to, opacity: [0, 1], transition: { duration: 0, delay, opacity: { duration: 0.3, ease, delay } } }
+    : { ...to, transition: { duration, ease, delay } };
+
 // The page is prerendered, so layout effects only run in the browser.
 export const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
