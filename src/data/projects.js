@@ -56,7 +56,7 @@ const trxProject = {
   live: 'https://therepo.exchange',
   liveLabel: 'therepo.exchange',
   demoVideo: '/TRX-demo.mp4',
-  poster: '/posters/trx.jpg',
+  poster: '/posters/trx.webp',
   demoSize: [1920, 1080],
   demoDuration: 18,
   pullQuote:
@@ -122,7 +122,7 @@ const batinProject = {
   pipelineNote: 'One ARM server at $0 a month ran the database, the engine and the multi-billion-trade pulls. Only derived signals ever reach the landing demo, because raw vendor data can’t be redistributed.',
   tech: ['Python', 'pandas / NumPy', 'FastAPI', 'TimescaleDB', 'PostgreSQL', 'Parquet', 'Next.js', 'Docker Compose', 'Linux', 'Oracle Cloud (ARM)'],
   demoVideo: '/Batin-demo.mp4',
-  poster: '/posters/batin.jpg',
+  poster: '/posters/batin.webp',
   demoSize: [1600, 900],
   demoDuration: 14.3,
   // The recording opens on the sales page, so this says what it is wherever the recording shows.
@@ -195,14 +195,14 @@ const zoneDocketProject = {
   live: 'https://www.zonedocket.com',
   liveLabel: 'zonedocket.com',
   demoVideo: '/ZoneDocket-demo.mp4',
-  poster: '/posters/zonedocket.jpg',
+  poster: '/posters/zonedocket.webp',
   demoSize: [1920, 1080],
   demoDuration: 14.9,
   demoCaption: 'Recorded on zonedocket.com: checking one Toronto address, then the committee’s numbers since 2017 and a past Monday email.',
   gallery: {
     images: [
-      { src: '/media/zonedocket-phone-check.jpg', size: [780, 1688], alt: 'An address check on a phone in light mode: 40 minor variance files near 560 Palmerston Ave, 33 of them approved' },
-      { src: '/media/zonedocket-phone-email.jpg', size: [780, 1688], alt: 'A past Monday email on a phone in dark mode: 105 planning items in four towns' },
+      { src: '/media/zonedocket-phone-check.webp', size: [780, 1688], alt: 'An address check on a phone in light mode: 40 minor variance files near 560 Palmerston Ave, 33 of them approved' },
+      { src: '/media/zonedocket-phone-email.webp', size: [780, 1688], alt: 'A past Monday email on a phone in dark mode: 105 planning items in four towns' },
     ],
     caption: 'An address check in light mode, and a past Monday email in dark mode.',
   },
@@ -255,7 +255,7 @@ export const projects = [
     tech: ['Swift 6', 'SwiftUI', 'Objective-C', 'SQLite / GRDB', 'Swift Testing', 'GitHub Actions'],
     github: 'https://github.com/zakiaminn/BetterNotchOut',
     live: 'https://zakiaminn.github.io/BetterNotchOut/',
-    poster: '/posters/betternotchout.jpg',
+    poster: '/posters/betternotchout.webp',
     posterAlt: 'The BetterNotchOut website, with the music player open from the notch at the top of the screen',
     demoSize: [1600, 1000],
     gallery: {
@@ -306,7 +306,7 @@ export const projects = [
     demoVideo: '/DOMolition-demo.mp4',
     demoLoop: true,
     demoCaption: 'Melt, glass, then disintegrate: three of the seven engines, recorded on the demo page, which breaks a copy of ZoneDocket’s front page.',
-    poster: '/posters/domolition.jpg',
+    poster: '/posters/domolition.webp',
     demoSize: [1600, 1000],
   },
   {
@@ -338,7 +338,7 @@ export const projects = [
     demoVideo: '/Wallbreak-demo.mp4',
     demoLoop: true,
     demoCaption: 'A maze, a full wall around the base, then a brute breaks through the top. Rendered frame by frame from the game.',
-    poster: '/posters/wallbreak.jpg',
+    poster: '/posters/wallbreak.webp',
     demoSize: [1280, 824],
   },
   {
@@ -369,7 +369,7 @@ export const projects = [
     github: 'https://github.com/zakiaminn/FrankenSorter',
     live: 'https://zakiaminn.github.io/FrankenSorter/',
     demoVideo: '/FrankenSorter-demo.mp4',
-    poster: '/posters/frankensorter.jpg',
+    poster: '/posters/frankensorter.webp',
     demoSize: [2030, 1190],
   },
 ];
