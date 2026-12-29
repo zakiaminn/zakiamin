@@ -488,7 +488,7 @@ export default function AdminPage() {
           </div>
 
           {RANGES.map((r) => (
-            <TabsContent key={r.value} value={r.value} className="pt-0">
+            <TabsContent key={r.value} value={r.value} className="!pt-0">
               {error && !loading ? (
                 <Problem error={error} onRetry={retry} />
               ) : data ? (

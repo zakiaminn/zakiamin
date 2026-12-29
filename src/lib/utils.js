@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
 
+/** Joins class names. When two set the same property, the stylesheet's order decides, not the order here. */
 export function cn(...inputs) {
-  return twMerge(clsx(inputs));
+  return clsx(inputs);
 }
