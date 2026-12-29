@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { m as Motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { m as Motion, useInView, useMotionTemplate, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import CaseStudy from '@/components/CaseStudy';
 import { Highlights } from '@/components/ProjectBits';
 import { PAGE } from '@/components/Nav';
@@ -7,6 +7,10 @@ import { CursorPreview, MaskLines, Rule } from '@/components/ui/motion';
 import { builds, featured } from '@/data/skim';
 import { useFinePointer, usePrefersReducedMotion } from '@/lib/motion';
 import posthog from '@/lib/posthog';
+
+// Pictures the browser can't lazy-load itself are fetched two screens before they
+// show: one is too late on a slow phone, where a recording is already downloading.
+const NEAR = { once: true, margin: '200% 0px' };
 
 function formatDuration(seconds) {
   const m = Math.floor(seconds / 60);
@@ -17,6 +21,7 @@ function formatDuration(seconds) {
 // `frame` wraps the video alone, so a reveal can mask the picture and leave its controls readable.
 function DemoVideo({ project, frame = (video) => video }) {
   const ref = useRef(null);
+  const near = useInView(ref, NEAR);
   const reduced = usePrefersReducedMotion();
   const [playing, setPlaying] = useState(false);
   const [held, setHeld] = useState(false); // the reader paused it; stop autoplaying
@@ -57,7 +62,7 @@ function DemoVideo({ project, frame = (video) => video }) {
         <video
           ref={ref}
           src={project.demoVideo}
-          poster={project.poster}
+          poster={near ? project.poster : undefined}
           width={w}
           height={h}
           muted
