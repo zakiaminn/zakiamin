@@ -5,6 +5,7 @@ const MIN_COLS = 48;
 const FLOOR = 0.16; // every opaque pixel keeps a small dot, so the silhouette stays unbroken
 const CAP = 0.86; // the heaviest ink stops short of solid, so dark cloth keeps its texture
 const INFLUENCE = 95; // px radius of the cursor's pull
+const SETTLED = 0.01; // px: this close to the cursor, the lift has caught up with it
 const MIN_WEIGHT = 0.04; // below this a cell prints no dot
 const INTRO_DELAY = 180;
 const INTRO_SWEEP = 760; // ms from the first row starting to the last
@@ -162,9 +163,13 @@ export default function HalftonePortrait({
       const introRunning = introElapsed < INTRO_SWEEP + INTRO_DOT + 120;
 
       const interactive = mouse.active && !reduced;
+      let easing = false;
       if (interactive) {
-        smoothed.x += (mouse.x - smoothed.x) * 0.18;
-        smoothed.y += (mouse.y - smoothed.y) * 0.18;
+        const gapX = mouse.x - smoothed.x;
+        const gapY = mouse.y - smoothed.y;
+        easing = Math.hypot(gapX, gapY) > SETTLED;
+        smoothed.x = easing ? smoothed.x + gapX * 0.18 : mouse.x;
+        smoothed.y = easing ? smoothed.y + gapY * 0.18 : mouse.y;
       }
 
       // Retire ripples once their ring has left the plate.
@@ -249,8 +254,9 @@ export default function HalftonePortrait({
         ctx.fill();
       }
 
-      // Keep going only while something is still moving.
-      return introRunning || ripples.length > 0 || interactive;
+      // Keep going only while something is still moving. A cursor at rest keeps its lift
+      // on the canvas without a redraw; the next move or click starts the loop again.
+      return introRunning || ripples.length > 0 || easing;
     };
 
     const loop = (now) => {
