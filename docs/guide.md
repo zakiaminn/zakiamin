@@ -8,13 +8,15 @@ You need Node 22.12 or later. Node 20.19 and later 20.x versions also work.
 |---|---|
 | `npm install` | Installs what the site needs |
 | `npm run dev` | Runs it locally and reloads as you save |
-| `npm run build` | Writes the finished site to `dist/`, with the home page, the Batin write-up and the 404 page already rendered as HTML |
+| `npm run build` | Writes the finished site to `dist/`, with the home page, the Batin write-up and the 404 page already rendered as HTML, plus the caching rules in `dist/_headers` |
 | `npm run preview` | Serves `dist/` locally |
 | `npm run lint` | Checks the code with ESLint |
 
 PostHog analytics are off unless `VITE_POSTHOG_KEY` is set in a gitignored `.env`. `VITE_POSTHOG_HOST` is optional and defaults to PostHog's US servers.
 
 Cloudflare builds and deploys every push to `main`, and gives every other branch a preview address. The settings are in [`wrangler.jsonc`](../wrangler.jsonc).
+
+Browsers keep the files in `/assets/` for a year without asking again, because their names change whenever their content does. The build writes one rule per file to `dist/_headers`. Everything else keeps its name when it changes, so browsers check it on every visit.
 
 ## Private analytics at /admin/
 
