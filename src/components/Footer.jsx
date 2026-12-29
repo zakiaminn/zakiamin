@@ -4,7 +4,7 @@ import { profile } from '@/data/profile';
 import { facts } from '@/data/skim';
 import { PAGE } from '@/components/Nav';
 import { MaskLines, MastRules } from '@/components/ui/motion';
-import { EASE_EXPO } from '@/lib/motion';
+import { EASE_EXPO, arrive } from '@/lib/motion';
 import { EMAIL_EMS } from '@/lib/layout';
 import posthog from '@/lib/posthog';
 
@@ -81,8 +81,8 @@ export default function Footer() {
               className="nameplate inline-block whitespace-nowrap pb-[0.12em]"
               style={{ '--ems': EMAIL_EMS }}
               variants={{
-                hidden: reduce ? { opacity: 0 } : { y: '105%' },
-                shown: { opacity: 1, y: '0%', transition: { duration: reduce ? 0.3 : 1, ease: EASE_EXPO } },
+                hidden: { y: '105%' },
+                shown: arrive(reduce, { y: '0%' }, { duration: 1, ease: EASE_EXPO }),
               }}
             >
               <span className="email-swipe">{profile.email}</span>
